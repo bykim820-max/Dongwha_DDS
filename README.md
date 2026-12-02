@@ -24,14 +24,14 @@
 | ☑️ **라이팅 체크리스트** | [foundations/writing-checklist.md](./foundations/writing-checklist.md) | 리뷰·PR용 1장 점검표 (30초 스캔 · 즉시 반려 · 빠른 교정표) |
 | 🌐 **다국어(i18n)** | [foundations/i18n.md](./foundations/i18n.md) | 문자열 키, 확장률, ICU 복수형, 날짜·숫자·통화, 한↔영 대응 |
 | 🧪 **라이팅 샘플** | [examples/writing.html](./examples/writing.html) | 거래처 관리 화면 5가지 상황 — 규칙 위반 ↔ DDS 적용 비교 (한/영 토글) |
-| 🧭 **비개발자 선적용 가이드** | [guides/index.html](./guides/index.html) — 여는 법은 [안내](./guides/non-developer-guide.md) | 기획자·디자이너·PM용 HTML 페이지 — 컴포넌트 선택 기준(내비·버튼·입력) · 토큰/아이콘 규칙 · 복사 버튼 달린 문구 템플릿 · 체크리스트 · **AI에게 화면 요청하는 법** |
+| 🧭 **비개발자 선적용 가이드** | [guides/index.html](./guides/index.html) — 여는 법은 [안내](./guides/non-developer-guide.md) | 기획자·디자이너·PM용 한 장짜리 HTML 길잡이 — 부품 고르기 · 복사용 템플릿(복사 버튼) · AI 요청 문구 · 5분 점검표. 자세한 규칙은 원문 문서로 연결 |
 
 ---
 
 ## ⚡ 빠른 시작
 
 ### 기획자 · PM (비개발자)
-1. **[guides/index.html](./guides/index.html) 한 페이지면 충분합니다** — 컴포넌트 선택 기준, 하드코딩 금지 규칙, 복사해 쓰는 문구 템플릿, 배포 전 자가 체크리스트. GitHub에서는 코드로 보이니 [여는 법](./guides/non-developer-guide.md)을 따르세요
+1. **[guides/index.html](./guides/index.html) 한 페이지면 충분합니다** — 부품 고르기, 복사해 쓰는 정의서 · 문구 템플릿, AI 요청 문구, 넘기기 전 점검표. GitHub에서는 코드로 보이니 [여는 법](./guides/non-developer-guide.md)을 따르세요
 2. 문구 리뷰는 [writing-checklist.md](./foundations/writing-checklist.md) 점검표로
 
 ### 디자이너

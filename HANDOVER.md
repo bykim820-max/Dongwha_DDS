@@ -35,7 +35,9 @@
 
 - [ ] 동화Lab에 업로드 묶음([START.md](./START.md) 구성) 올리기
 - [ ] 동화Lab 페이지 편집 권한자 지정
-- [ ] Figma 라이브러리 **게시(Publish)** — 2026-11-23 색 · 글꼴 변수 수정분
+- [x] Figma 라이브러리 **게시(Publish)** — 2026-11-23 색 · 글꼴 변수 수정분 (2026-12-02 게시, 변수 88개 · `Part/Text area field` 공개. `small button`은 제외)
+- [x] Figma 「DDS v2.6 정리본」 페이지 — 컴포넌트별 정리 15장. 구버전 `배포용 ver.1_2025_08` 페이지 이름에 "구버전 · 참고 금지" 표시 (2026-12-02)
+- [ ] 정리본 페이지 글꼴을 Pretendard로 교체 — Figma 데스크톱에서 페이지의 글자를 모두 선택해 글꼴만 바꾼다. 작성 도구에서 Pretendard를 쓸 수 없어 Noto Sans KR로 만들었다. 레이어 이름이 원래 텍스트 스타일 이름이다
 - [ ] Figma 파일 소유권 · 편집 권한 이전
 - [ ] 비즈플랫폼개발팀에 MCP 협의 담당 변경 또는 보류 통보
 - [ ] 문서의 문의처 "스마트워크팀 김부영"을 `[미정: 공용 창구]`로 교체 — `README.md` · `MIGRATION.md` 끝줄
@@ -76,10 +78,10 @@ v2.6.0까지 DDS를 가져간 프로젝트는 GitHub 주소에 기대고 있다.
 |---|---|
 | "우리 시스템에 DDS 어떻게 써요?" | 동화Lab에서 `dist/tokens.css`를 받아 프로젝트에 넣고, 받은 버전(`2.6.0`)을 `DDS_VERSION` 파일에 적는다. 쓰는 법은 [MIGRATION.md §2.3~2.4](./MIGRATION.md) · [dist/README.md](./dist/README.md) |
 | "기획자 · 디자이너는 뭘 보면 돼요?" | 동화Lab의 **가이드 페이지** (`guides/index.html`) |
-| "이 화면엔 어떤 컴포넌트를 써요?" | 가이드 §1.0 표 → 해당 컴포넌트 문서의 **§0 선택 기준** |
+| "이 화면엔 어떤 컴포넌트를 써요?" | 가이드 페이지 1번 표 → 해당 컴포넌트 문서의 **§0 선택 기준** |
 | "필요한 컴포넌트 · 토큰 · 아이콘이 없어요" | 만들지 않는다. **가장 가까운 것을 쓰고 `[미확인: 무엇이 없는지]`로 표시**하라고 안내 ([AGENTS.md §2](./AGENTS.md)). 요청은 §5.3에 한 줄 |
-| "AI한테 DDS로 화면 만들게 하려면요?" | `AGENTS.md` · `design.md` · 관련 컴포넌트 문서를 AI에게 첨부하고 "먼저 읽어"라고 쓴다. 프롬프트 템플릿은 가이드 §5.3 |
-| "AI가 DDS를 이상하게 써요" | AI가 남긴 `[미확인]` 목록을 받아 §5.3에 기록. 대부분 문서의 빈칸이다 (가이드 §5.4) |
+| "AI한테 DDS로 화면 만들게 하려면요?" | `AGENTS.md` · `design.md` · 관련 컴포넌트 문서를 AI에게 첨부하고 "먼저 읽어"라고 쓴다. 요청 문구는 [START.md §1](./START.md) · 가이드 페이지 3번 |
+| "AI가 DDS를 이상하게 써요" | AI가 남긴 `[미확인]` 목록을 받아 §5.3에 기록. 대부분 문서의 빈칸이다 ([START.md §1](./START.md) 검수 항목) |
 | "새 버전 나와요?" | 유지 모드 동안은 **v2.6.0이 최종**이다 |
 | "Figma 라이브러리에 Tabs가 없어요" | 게시 전이다. 문서 사양대로 그리고 "DDS 사양 준수"라고 표기 ([navigation.md §0](./components/navigation.md)) |
 
@@ -101,7 +103,7 @@ v2.6.0까지 DDS를 가져간 프로젝트는 GitHub 주소에 기대고 있다.
 
 | 과제 | 상태 | 근거 |
 |---|---|---|
-| ~~Figma 변수에 상태색 대비 정정 반영~~ | **2026-11-23 완료** — 라이브러리 게시 확인 필요 | [colors.md §2.2.1](./foundations/colors.md) |
+| ~~Figma 변수에 상태색 대비 정정 반영~~ | **2026-11-23 완료** — 2026-12-02 라이브러리 게시 | [colors.md §2.2.1](./foundations/colors.md) |
 | Navigation 3종(Tabs · Segmented · Breadcrumb) Figma 게시 · componentKey 발급 | 문서만 있음 | [navigation.md §0](./components/navigation.md) |
 | ~~`font_family` · `font_family_typeface` 토큰 값이 `"String value"`~~ | **2026-11-23 완료** — Figma · 토큰 JSON 모두 `Pretendard` | [design.md](./design.md) 알려진 이슈 |
 | Select · Textarea · Date Picker 문서 없음 | 네이티브 요소 + Input 스타일로 대체 안내 중. **Textarea는 Figma에 있다** (`Part/Text area field`) | [input.md §0](./components/input.md) |

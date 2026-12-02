@@ -97,7 +97,7 @@
 
 | 문서 | 내용 |
 |------|------|
-| [비개발자 선적용 가이드](./guides/index.html) | 기획자·디자이너·PM용 HTML 페이지 — 컴포넌트 선택 기준(내비·버튼·입력) · 토큰/아이콘 규칙 · 문구 템플릿 · 자가 체크리스트 · **AI에게 화면 요청하는 법**(§5). 여는 법 → [guides/non-developer-guide.md](./guides/non-developer-guide.md) |
+| [비개발자 선적용 가이드](./guides/index.html) | 기획자·디자이너·PM용 한 장짜리 HTML 길잡이 — 부품 고르기 · 복사용 템플릿(복사 버튼) · AI 요청 문구 · 5분 점검표. 자세한 규칙은 원문 문서로 연결 |
 | [MIGRATION.md](./MIGRATION.md) | **소비 시스템용** — 버전 규칙(SemVer) · 가져가기 · 갱신 절차 · 버전별 대응표 |
 | [CHANGELOG.md](./CHANGELOG.md) | 버전별 변경 이력. 추가 · 변경(값) · ⚠️ 확인 필요(코드 수정) 3단 |
 | [AGENTS.md](./AGENTS.md) | **AI 에이전트용** — 읽는 순서 · 절대 규칙 · 작업 절차 · 검증. 이 저장소를 여는 에이전트의 진입점 (`CLAUDE.md`가 임포트) |
@@ -218,6 +218,7 @@ DDS 산출물은 **절제되고 신뢰감 있는 톤**을 유지한다. 아래�
 
 ### 이후 — 도구·형식 층
 
+- 🟡 **DDS MCP** — 회사 표준(AI 데이터 제공은 MCP, 전사 등록부로 통합)에 맞춘 방향. 1단계 로컬 시제품 [mcp/dds-server/](./mcp/dds-server/README.md) (읽기 전용 툴 6개, 설치 없음) · 🔜 2단계 전사 등록부 등록 — 비즈플랫폼개발팀 협의. 그때 플러그인이 이 MCP를 내부에서 쓰도록 교체
 - 🔜 **거버넌스 2단계** — stylelint(에디터 단계) · i18n 키 검증
 - 🔜 **Code Connect** — Figma ↔ React/Vue 1:1 매핑
 
@@ -230,7 +231,7 @@ DDS 산출물은 **절제되고 신뢰감 있는 톤**을 유지한다. 아래�
 - ~~`Brand/Secondary/netural`의 `netural` 오타 유지~~ → **v2.0에서 `neutral`로 정정 완료.** Figma 변수 및 토큰 JSON 모두 반영됨. 함께 `transpaernt`→`transparent`, `Interctive`→`Interactive` 오타도 정정.
 - ~~`primary_typography`의 `font_family`·`font_family_typeface` 토큰 값이 `"String value"` 플레이스홀더 상태~~ → **2026-11-23 정정 완료.** Figma 변수와 토큰 JSON 모두 `Pretendard`로 채움 (`tokens.css` 영향 없음)
 - ~~상태색 `text/*`·`icon/*`이 면과 같은 500 단계를 참조해 대비 미달(warning 1.99:1, success 2.5:1). `bg/disabled`와 `text/disabled`가 같은 값이라 비활성 글자가 안 보임~~ → **정정 완료.** 글자·아이콘은 700~800, disabled는 면/글자를 분리. → [colors.md §2.2.1](./foundations/colors.md)
-  - ~~Figma 변수도 같은 매핑으로 갱신해야 한다~~ → **2026-11-23 Figma 반영 완료** (`Semantic: Colors` 10개 — `text`·`icon` 상태색 4종씩, `text/disabled`, `bg/disabled`). 라이브러리 게시 필요
+  - ~~Figma 변수도 같은 매핑으로 갱신해야 한다~~ → **2026-11-23 Figma 반영 완료** (`Semantic: Colors` 10개 — `text`·`icon` 상태색 4종씩, `text/disabled`, `bg/disabled`). **2026-12-02 라이브러리 게시 완료**
 - **베트남어 지원이 [i18n.md](./foundations/i18n.md)에 미반영.** 현재 문서는 한↔영만 다룬다. 베트남어는 성조 부호(diacritics)로 글자 높이가 커지고 확장률이 영어와 다르므로 ① 확장률 표 추가 ② Pretendard의 베트남어 글리프 커버리지 확인(미지원 시 폴백 폰트 지정) ③ 용어 대응표 확장이 필요하다.
 - **폼 입력 컴포넌트 3종 문서 부재 — Select · Textarea · Date Picker.** [input.md §0](./components/input.md)·[option-group.md](./components/option-group.md)·[navigation.md](./components/navigation.md)가 가리키지만 문서가 없다. Figma에는 **Textarea만 있다** (`Part/Text area field`, key `0a79bb32c39cdd009bdd24f35c6e50661afbbdae`) — Select · Date Picker는 Figma에도 없다. 현재는 `[미확인: 컴포넌트 부재]`로 표시하고 네이티브 요소에 Input의 States·Tokens를 적용하도록 안내 중.
 - ~~모바일 입력 글자 크기 14px — iOS Safari 포커스 시 화면 확대~~ → **정정 완료.** Input `lg`를 `body/lg`(16px)로, 모바일 폼은 `lg` 필수 → [input.md §4.1](./components/input.md#41-기본값과-사용처)
@@ -246,6 +247,12 @@ DDS 산출물은 **절제되고 신뢰감 있는 톤**을 유지한다. 아래�
   - **같은 이름의 입력칸 컴포넌트가 두 벌.** 문서에 등록된 것은 key `a00a00a4…`(노드 `5128:832`). 다른 하나(`5125:468`, key `2470d429…`)는 trailing 아이콘 속성이 있는 별도 버전. 이름 없는 변형 `State8` · `State9`도 있다
   - **입력칸 포커스 테두리가 초록.** 문서는 `Color/border/info`(파랑) — 선택 = 초록, 포커스 = 파랑 규칙과 어긋난다
   - **컴포넌트 다수가 색 변수에 연결되지 않았다.** 입력칸 8개 상태 중 상태색 · 비활성 변수를 쓰는 것은 `disabled` 1곳. 변수를 고쳐도 컴포넌트 색이 따라 바뀌지 않는 곳이 있다
+- **componentKey 오류 · 이름 불일치 (2026-12-02, Figma 정리본 작성 중 확인)** — 유지 모드라 기록만 한다. 재개 시 처리
+  - **Table의 componentKey(`efc4dd8d…`)가 Table이 아니다.** Icons 페이지의 24px `table` 아이콘 키다 → [README.md](./components/README.md) 인덱스 · [table.md §1](./components/table.md). Figma에 Table 컴포넌트는 없다
+  - **Page Header의 componentKey(`c7f1e925…`)가 제품용 헤더가 아니다.** `🖍️ Style Guide` 페이지의 문서 꾸밈용 헤더(Subtitle / Title)다 → [README.md](./components/README.md) 인덱스 · [page-header.md §1](./components/page-header.md). 제품용 Page Header 컴포넌트는 없다
+  - **Button variant 이름이 문서와 Figma가 다르다.** 문서는 6종(`primary` · `secondary` · `tertiary` · `outline` · `danger` · `link`), Figma `button`은 `type`(Primary · Secondary) × `style`(filled · outlined · Transparent). 둘의 대응표가 없다 `[미확인]`
+  - **Figma 변형 이름 오타** — `switch`의 `Checked=Ture`, `icon button`의 `selected=ture`
+  - **Figma 텍스트 스타일 일부가 Light 굵기.** `Heading/md` · `sm` · `xs`, `body/lg/semibold`(이름은 semibold인데 Light) — [typography.md §8](./foundations/typography.md) "라이트 직접 사용 금지"와 어긋난다
 - 토큰 값은 W3C Design Tokens 형식 export 파일(`./foundations/DDS_tokens_w3c.json`)에서 확인 가능. `get_variable_defs`는 노드 선택이 필요해 MCP 경유로는 일부 토큰만 수집되므로, 전체 토큰은 export 파일을 기준으로 함.
 
 ---

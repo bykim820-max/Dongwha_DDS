@@ -41,6 +41,8 @@ head -3 dist/tokens.css
 
 | 날짜 | 고친 문서 | 내용 | 고친 사람 |
 |---|---|---|---|
+| 2026-12-02 | Figma `2026_DDS_v2_배포용` · `HANDOVER.md` · `design.md` 알려진 이슈 | 라이브러리 게시 (11-23 변수 정정분 포함 88개, `Part/Text area field` 공개). 「DDS v2.6 정리본」 페이지 신설 — 표지 · 기초 3장 · 컴포넌트 11장, 내용은 문서에서만 옮김. ver.1 페이지에 구버전 표시. 정리 중 찾은 componentKey 오류 2건 · 이름 불일치를 알려진 이슈에 기록 | 김부영 |
+| 2026-11-23 | `guides/index.html` · `START.md` · `HANDOVER.md` | 가이드 페이지를 한 장짜리 길잡이로 축소 (30초 요약 · 부품 고르기 · 복사용 템플릿 · AI 요청 · 점검표 · 원문 안내). 부품별 상세 · 토큰 표 · 문구 규칙 표는 원문 문서에 맡기고 중복 제거. 다른 문서의 가이드 절 번호 링크 갱신 | 김부영 |
 | 2026-11-23 | `design.md` 알려진 이슈 · `components/feedback.md` §2 · `HANDOVER.md` | 다크 모드 기본 Toast 글자 대비 문제 기록, feedback.md Tokens 표에 다크 모드 경고 추가 (AI 비교 시연 중 발견) | 김부영 |
 | 2026-11-23 | Figma `Semantic: Colors` · `primary-Typography` 변수, `foundations/DDS_tokens_w3c.json` | Figma 상태색 · 비활성색 변수 10개를 v2.4.0 대비 정정과 같은 값으로 재연결. `font_family` · `font_family_typeface` 플레이스홀더를 `Pretendard`로 (`tokens.css` 영향 없음, `tokens.resolved.json` 2개 값). Figma ↔ 문서 불일치 점검 결과를 design.md 알려진 이슈에 기록 | 김부영 |
 | 2026-11-23 | `guides/index.html` 신설 · `HANDOVER.md` 신설 | 비개발자 가이드를 HTML 페이지로(Input 절 추가), 인계 문서 추가, 정본을 동화Lab으로 이전 | 김부영 |
