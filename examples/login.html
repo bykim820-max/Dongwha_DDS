@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DDS · 로그인 예시</title>
+<link rel="stylesheet" href="../dist/tokens.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  /* ------------------------------------------------------------------
+     로그인 — 필드 2개짜리 단독 화면.
+     근거: input.md §4.1 (단독 화면 → lg) · button.md §4.1 (단독 액션 → lg, 풀폭)
+           button.md §3.2 (primary 1개) · input.md §5.1 (검증 시점)
+           writing.md §5.3 (인증 실패 표준 문안) · feedback.md §3 (Inline Alert)
+     색 · 간격 · radius · 타이포는 dist/tokens.css 의 var(--*) 만 쓴다.
+     ------------------------------------------------------------------ */
+  *{box-sizing:border-box;}
+  body{margin:0;min-height:100vh;font-family:var(--font-body),system-ui,sans-serif;
+    font-size:var(--body-md-font-size);line-height:var(--body-md-line-height);letter-spacing:var(--body-letter-spacing);
+    color:var(--color-text-primary);background:var(--color-bg-secondary);}
+  h1,p{margin:0;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;} /* dds-allow: sr-only 표준 패턴 */
+  .ic{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .ic--16{width:16px;height:16px;}
+
+  /* ── 페이지 ── */
+  .page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:var(--layout-block-gap);padding:var(--space-48) var(--space-16);}
+
+  /* ── 카드 ── */
+  .card{width:100%;
+    max-width:400px; /* [미확인: 토큰 부재 — 단독 폼 카드 폭] container-sm(640)은 필드 2개 화면에 넓다 · dds-allow: 토큰 부재 */
+    background:var(--color-bg-primary);border:var(--border-width-sm) solid var(--color-border-secondary);
+    border-radius:var(--radius-xl);box-shadow:var(--elevation-raised);
+    padding:var(--space-40) var(--space-32);display:flex;flex-direction:column;gap:var(--space-32);}
+
+  .brand{display:flex;align-items:center;gap:var(--space-8);font-weight:var(--font-weight-semibold);}
+  .brand .mark{width:32px;height:32px;border-radius:var(--radius-md);background:var(--color-bg-interactive-primary);
+    color:#fff;display:grid;place-items:center;font-weight:var(--font-weight-bold);}
+  .head{display:flex;flex-direction:column;gap:var(--space-16);}
+  .title{font-family:var(--font-heading);font-size:var(--heading-md-font-size);line-height:var(--heading-md-line-height);
+    font-weight:var(--heading-md-font-weight);letter-spacing:var(--heading-letter-spacing);}
+
+  /* ── Inline Alert (feedback.md §3) ── */
+  .alert{display:flex;gap:var(--space-8);padding:var(--space-12) var(--space-16);border-radius:var(--radius-md);
+    background:var(--color-bg-danger-subtle);color:var(--color-text-danger);}
+  .alert[hidden]{display:none;}
+  .alert .ic{margin-top:var(--space-2);}
+  .alert .t{font-weight:var(--font-weight-medium);}
+  .alert ul{margin:var(--space-4) 0 0;padding-left:var(--space-16);}
+
+  /* ── 폼 ── */
+  form{display:flex;flex-direction:column;gap:var(--layout-block-gap);}
+  .field{display:flex;flex-direction:column;gap:var(--space-8);}
+  .field label{font-weight:var(--font-weight-medium);}
+  .req{color:var(--color-text-danger);}
+
+  /* Input lg (input.md §4 · §5) */
+  .control{position:relative;display:flex;align-items:center;}
+  .input{width:100%;height:48px;padding:0 var(--space-16);
+    font-family:var(--font-body);font-size:var(--body-lg-font-size);line-height:var(--body-lg-line-height);
+    color:var(--color-text-primary);background:var(--color-bg-primary);
+    border:var(--border-width-sm) solid var(--color-border-secondary);border-radius:var(--radius-md);
+    transition:border-color var(--motion-duration-quick) var(--motion-easing-standard);}
+  .input::placeholder{color:var(--color-text-tertiary);}
+  .input:hover{border-color:var(--color-border-primary);}
+  .input:focus-visible{border-color:var(--color-border-info);outline:var(--border-width-md) solid var(--color-border-info);outline-offset:-2px;}
+  .input[aria-invalid="true"]{border-color:var(--color-border-danger);}
+  .input[aria-invalid="true"]:focus-visible{outline-color:var(--color-border-danger);}
+  .input--trail{padding-right:var(--space-48);}
+
+  /* 비밀번호 표시 토글 — Icon Button (button.md §8) */
+  .icon-btn{position:absolute;right:var(--space-4);width:40px;height:40px;display:grid;place-items:center;
+    border:0;border-radius:var(--radius-md);background:transparent;color:var(--color-icon-secondary);cursor:pointer;
+    transition:background-color var(--motion-duration-instant) var(--motion-easing-standard);}
+  .icon-btn:hover{background:var(--color-bg-interactive-secondary-hover);}
+  .icon-btn:focus-visible{outline:var(--border-width-md) solid var(--color-border-info);outline-offset:-2px;}
+
+  .msg{display:flex;align-items:flex-start;gap:var(--space-4);font-size:var(--body-sm-font-size);line-height:var(--body-sm-line-height);}
+  .msg[hidden]{display:none;}
+  .msg .ic{margin-top:var(--space-2);}
+  .msg--error{color:var(--color-text-danger);}
+  .msg--warning{color:var(--color-text-warning);}
+
+  /* Checkbox (checkbox.md §5) — 네이티브 input 위에 시각 박스 */
+  .check{position:relative;display:inline-flex;align-items:center;gap:var(--space-8);cursor:pointer;min-height:44px;}
+  .check input{position:absolute;opacity:0;width:20px;height:20px;margin:0;}
+  .check .box{width:20px;height:20px;flex:none;border:var(--border-width-sm) solid var(--color-border-secondary);
+    border-radius:var(--radius-sm);background:var(--color-bg-primary);display:grid;place-items:center;color:transparent;
+    transition:background-color var(--motion-duration-quick) var(--motion-easing-standard),border-color var(--motion-duration-quick) var(--motion-easing-standard);}
+  .check:hover .box{border-color:var(--color-border-primary);}
+  .check input:checked + .box{background:var(--color-bg-interactive-primary);border-color:transparent;color:#fff;}
+  .check input:focus-visible + .box{outline:var(--border-width-md) solid var(--color-border-info);outline-offset:2px;}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);flex-wrap:wrap;margin-top:calc(var(--space-8) * -1);}
+  /* text-interactive-secondary(neutral-500)는 다크 카드 위 대비 3.3:1 → AA 미달. text-secondary 사용 */
+  .link{color:var(--color-text-secondary);text-decoration:underline;text-underline-offset:2px;
+    border-radius:var(--radius-sm);}
+  .link:hover{color:var(--color-text-primary);}
+  .link:focus-visible{outline:var(--border-width-md) solid var(--color-border-info);outline-offset:2px;}
+
+  /* Button primary lg fullWidth (button.md §4.1 · §5) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);width:100%;height:48px;
+    padding:0 var(--space-16);font-family:var(--font-body);font-size:var(--body-md-font-size);font-weight:var(--font-weight-medium);
+    white-space:nowrap;border:var(--border-width-sm) solid transparent;border-radius:var(--radius-md);cursor:pointer;
+    background:var(--color-bg-interactive-primary);color:var(--color-text-interactive-inverse);
+    transition:transform var(--motion-duration-instant) var(--motion-easing-standard),background-color var(--motion-duration-instant) var(--motion-easing-standard);}
+  .btn:hover{background:var(--color-bg-interactive-primary-hover);}
+  .btn:active{background:var(--color-bg-interactive-primary-pressed);transform:scale(0.97);}
+  .btn:focus-visible{outline:var(--border-width-md) solid var(--color-border-info);outline-offset:2px;}
+  .btn[data-loading="true"]{pointer-events:none;}
+  .spinner{width:20px;height:20px;border-radius:var(--radius-rounded);border:var(--border-width-md) solid currentColor;
+    border-right-color:transparent;animation:spin var(--motion-duration-deliberate) linear infinite;}
+  .spinner[hidden]{display:none;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ── 카드 밖: 언어 · 도움 ── */
+  .foot{display:flex;align-items:center;gap:var(--space-16);color:var(--color-text-tertiary);font-size:var(--body-sm-font-size);}
+  .lang{display:inline-flex;align-items:center;gap:var(--space-6);}
+  .lang select{height:32px;padding:0 var(--space-8);font-family:var(--font-body);font-size:var(--body-sm-font-size);
+    color:var(--color-text-secondary);background:var(--color-bg-primary);
+    border:var(--border-width-sm) solid var(--color-border-secondary);border-radius:var(--radius-md);cursor:pointer;}
+  .lang select:focus-visible{outline:var(--border-width-md) solid var(--color-border-info);outline-offset:-2px;}
+
+  /* 모바일 (md 미만) — 카드 테두리·그림자를 걷고 페이지 표면으로 */
+  @media (max-width:767px){
+    body{background:var(--color-bg-primary);}
+    .page{justify-content:flex-start;padding:var(--space-32) var(--space-16);}
+    .card{border:0;box-shadow:none;padding:0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+    .btn:active{transform:none;}
+    .spinner{animation-duration:calc(var(--motion-duration-deliberate) * 4);}
+  }
+</style>
+</head>
+<body>
+<!-- 라인 아이콘 세트 (icons.md) — stroke="currentColor" -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.6M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+</svg>
+
+<main class="page">
+  <section class="card" aria-labelledby="login-title">
+    <div class="head">
+      <!-- [미확인: 로그인 화면 브랜드 표기 — 로고 에셋 · 시스템명] -->
+      <div class="brand"><span class="mark" aria-hidden="true">D</span><span data-i18n="app.name">동화 업무 시스템</span></div>
+      <h1 class="title" id="login-title" data-i18n="auth.login.title">로그인</h1>
+    </div>
+
+    <!-- 폼 · 영역 오류 (writing.md §5.2) — 인증 실패 · 오류 2개 이상 요약 -->
+    <div class="alert" id="form-alert" role="alert" tabindex="-1" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+      <div>
+        <p class="t" id="form-alert-title"></p>
+        <ul id="form-alert-list" hidden></ul>
+      </div>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="user-id"><span data-i18n="field.user-id.label">아이디</span> <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="user-id" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"
+          required aria-describedby="user-id-error" />
+        <p class="msg msg--error" id="user-id-error" hidden>
+          <svg class="ic ic--16" aria-hidden="true"><use href="#i-alert"/></svg><span></span>
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="password"><span data-i18n="field.password.label">비밀번호</span> <span class="req" aria-hidden="true">*</span></label>
+        <div class="control">
+          <input class="input input--trail" id="password" name="password" type="password" autocomplete="current-password"
+            required aria-describedby="password-error password-caps" />
+          <button class="icon-btn" id="pw-toggle" type="button" aria-controls="password" aria-pressed="false" data-i18n-aria="auth.password.show">
+            <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
+          </button>
+        </div>
+        <p class="msg msg--warning" id="password-caps" hidden>
+          <svg class="ic ic--16" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n="auth.password.caps-lock">Caps Lock이 켜져 있습니다</span>
+        </p>
+        <p class="msg msg--error" id="password-error" hidden>
+          <svg class="ic ic--16" aria-hidden="true"><use href="#i-alert"/></svg><span></span>
+        </p>
+      </div>
+
+      <div class="row">
+        <label class="check">
+          <input type="checkbox" id="remember" name="remember" />
+          <span class="box" aria-hidden="true"><svg class="ic ic--16"><use href="#i-check"/></svg></span>
+          <span data-i18n="auth.login.remember-id">아이디 저장</span>
+        </label>
+        <!-- [미확인: 비밀번호 재설정 경로 — 사내 계정 관리 URL] -->
+        <a class="link" href="#" data-i18n="auth.login.forgot-password">비밀번호 찾기</a>
+      </div>
+
+      <!-- 화면의 유일한 primary (button.md §3.2) -->
+      <button class="btn" id="submit" type="submit">
+        <span class="spinner" aria-hidden="true" hidden></span>
+        <span id="submit-label" data-i18n="auth.login.submit">로그인</span>
+      </button>
+    </form>
+  </section>
+
+  <div class="foot">
+    <label class="lang">
+      <svg class="ic ic--16" aria-hidden="true"><use href="#i-globe"/></svg>
+      <span class="sr-only" data-i18n="common.locale.label">언어</span>
+      <!-- [미확인: 컴포넌트 부재 — Select] input.md §0에 따라 네이티브 select -->
+      <select id="locale">
+        <option value="ko-KR">한국어</option>
+        <option value="en-US">English</option>
+      </select>
+    </label>
+  </div>
+</main>
+
+<script>
+/* ── i18n — 키 → 문안 (i18n.md §2 · writing.md §5.3) ── */
+const MESSAGES = {
+  'ko-KR': {
+    'app.name': '동화 업무 시스템',
+    'auth.login.title': '로그인',
+    'auth.login.submit': '로그인',
+    'auth.login.submitting': '로그인 중…',
+    'auth.login.remember-id': '아이디 저장',
+    'auth.login.forgot-password': '비밀번호 찾기',
+    'auth.password.show': '비밀번호 표시',
+    'auth.password.hide': '비밀번호 숨기기',
+    'auth.password.caps-lock': 'Caps Lock이 켜져 있습니다',
+    'field.user-id.label': '아이디',
+    'field.password.label': '비밀번호',
+    'field.user-id.error.required': '아이디를 입력해 주세요.',
+    'field.password.error.required': '비밀번호를 입력해 주세요.',
+    'form.error.summary': '입력값 {count}개를 확인해 주세요',
+    'error.auth.invalid-credentials': '아이디 또는 비밀번호를 확인해 주세요.',
+    'common.locale.label': '언어',
+  },
+  'en-US': {
+    'app.name': 'Dongwha Workspace',
+    'auth.login.title': 'Log in',
+    'auth.login.submit': 'Log in',
+    'auth.login.submitting': 'Logging in…',
+    'auth.login.remember-id': 'Remember ID',
+    'auth.login.forgot-password': 'Forgot password',
+    'auth.password.show': 'Show password',
+    'auth.password.hide': 'Hide password',
+    'auth.password.caps-lock': 'Caps Lock is on',
+    'field.user-id.label': 'ID',
+    'field.password.label': 'Password',
+    'field.user-id.error.required': 'Enter your ID.',
+    'field.password.error.required': 'Enter your password.',
+    'form.error.summary': 'Check {count} fields',
+    'error.auth.invalid-credentials': 'Check your ID or password.',
+    'common.locale.label': 'Language',
+  },
+};
+let locale = 'ko-KR';
+const t = (key, vars = {}) => (MESSAGES[locale][key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+
+function applyLocale() {
+  document.documentElement.lang = locale.slice(0, 2);
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  // 표시 중인 오류 문구도 새 언어로
+  Object.values(fields).forEach(f => { if (f.errorKey) showError(f, f.errorKey); });
+  if (alertState) showAlert(alertState.titleKey, alertState.vars, alertState.items);
+}
+
+/* ── 필드 ── */
+const form = document.getElementById('login-form');
+const fields = {
+  id: { input: document.getElementById('user-id'),  err: document.getElementById('user-id-error'),  requiredKey: 'field.user-id.error.required',  labelKey: 'field.user-id.label', errorKey: null },
+  pw: { input: document.getElementById('password'), err: document.getElementById('password-error'), requiredKey: 'field.password.error.required', labelKey: 'field.password.label', errorKey: null },
+};
+function showError(f, key) {
+  f.errorKey = key;
+  f.input.setAttribute('aria-invalid', 'true');
+  f.err.querySelector('span').textContent = t(key);
+  f.err.hidden = false;
+}
+function clearError(f) {
+  f.errorKey = null;
+  f.input.removeAttribute('aria-invalid');
+  f.err.hidden = true;
+}
+
+/* ── 폼 상단 Inline Alert ── */
+const alertBox = document.getElementById('form-alert');
+const alertTitle = document.getElementById('form-alert-title');
+const alertList = document.getElementById('form-alert-list');
+let alertState = null;
+function showAlert(titleKey, vars = {}, items = []) {
+  alertState = { titleKey, vars, items };
+  alertTitle.textContent = t(titleKey, vars);
+  alertList.innerHTML = '';
+  items.forEach(k => { const li = document.createElement('li'); li.textContent = t(k); alertList.appendChild(li); });
+  alertList.hidden = items.length === 0;
+  alertBox.hidden = false;
+}
+function hideAlert() { alertState = null; alertBox.hidden = true; }
+
+/* 검증 시점 (input.md §5.1) — 입력 중 검증 안 함 · 빈 필드는 blur에서 오류 안 띄움 · 오류 필드는 고치는 즉시 해제 */
+Object.values(fields).forEach(f => {
+  f.input.addEventListener('input', () => { if (f.errorKey && f.input.value.trim()) clearError(f); });
+});
+
+/* 비밀번호 표시 토글 (input.md §9) */
+const pwToggle = document.getElementById('pw-toggle');
+pwToggle.addEventListener('click', () => {
+  const show = fields.pw.input.type === 'password';
+  fields.pw.input.type = show ? 'text' : 'password';
+  pwToggle.setAttribute('aria-pressed', String(show));
+  pwToggle.dataset.i18nAria = show ? 'auth.password.hide' : 'auth.password.show';
+  pwToggle.setAttribute('aria-label', t(pwToggle.dataset.i18nAria));
+  pwToggle.querySelector('use').setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+});
+
+/* Caps Lock 경고 — 인증 실패를 미리 막는 Helper (writing.md §6.1) */
+const caps = document.getElementById('password-caps');
+['keydown', 'keyup'].forEach(type => fields.pw.input.addEventListener(type, e => {
+  if (e.getModifierState) caps.hidden = !e.getModifierState('CapsLock');
+}));
+fields.pw.input.addEventListener('blur', () => { caps.hidden = true; });
+
+/* 아이디 저장 — 데모용 브라우저 저장 */
+const remember = document.getElementById('remember');
+try {
+  const saved = localStorage.getItem('dds-demo-login-id');
+  if (saved) { fields.id.input.value = saved; remember.checked = true; }
+} catch (_) {}
+
+/* 제출 (input.md §5.1 · button.md §5.2) */
+const submit = document.getElementById('submit');
+const submitLabel = document.getElementById('submit-label');
+const spinner = submit.querySelector('.spinner');
+function setLoading(on) {
+  submit.dataset.loading = String(on);
+  submit.setAttribute('aria-busy', String(on));
+  spinner.hidden = !on;
+  submitLabel.dataset.i18n = on ? 'auth.login.submitting' : 'auth.login.submit';
+  submitLabel.textContent = t(submitLabel.dataset.i18n);
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  hideAlert();
+  const invalid = Object.values(fields).filter(f => !f.input.value.trim());
+  Object.values(fields).forEach(f => invalid.includes(f) ? showError(f, f.requiredKey) : clearError(f));
+  if (invalid.length) {
+    if (invalid.length >= 2) showAlert('form.error.summary', { count: invalid.length }, invalid.map(f => f.requiredKey));
+    invalid[0].input.focus();
+    return;
+  }
+
+  try {
+    if (remember.checked) localStorage.setItem('dds-demo-login-id', fields.id.input.value.trim());
+    else localStorage.removeItem('dds-demo-login-id');
+  } catch (_) {}
+
+  setLoading(true);
+  // 데모: 서버 응답 흉내. 비밀번호가 "dongwha" 가 아니면 인증 실패
+  setTimeout(() => {
+    setLoading(false);
+    if (fields.pw.input.value !== 'dongwha') {
+      // 인증 실패는 어느 필드 탓인지 알리지 않는다 → 폼 상단 Alert (input.md §5.1 서버 거절)
+      showAlert('error.auth.invalid-credentials');
+      fields.pw.input.value = '';
+      fields.pw.input.focus();
+    } else {
+      submitLabel.textContent = t('auth.login.submit');
+    }
+  }, 900);
+});
+
+/* 언어 전환 */
+document.getElementById('locale').addEventListener('change', e => { locale = e.target.value; applyLocale(); });
+applyLocale();
+</script>
+</body>
+</html>

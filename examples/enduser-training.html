@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DDS · 엔드유저 교육 운영 프레임 (첫 화면 예시)</title>
+<link rel="stylesheet" href="../dist/tokens.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  /* ------------------------------------------------------------------
+     원본: dwdi-lab.dongwha.com/scm/dongwhaguide/endusers.html 의 첫 화면
+     (목차 · 페이지 헤더 · 목표 · PART 1 KPI · 블록 1)을 DDS v2.0 으로 재구성한 예시.
+     색 · 간격 · radius · 타이포는 dist/tokens.css 의 var(--*) 만 쓴다.
+     구조 근거: layout.md §3.2 (SNB 좌측 고정) · page-header.md §4 (md) ·
+     elevation.md (카드 = raised) · feedback.md §3 (Inline Alert) · icons.md (라인 SVG 16px / 1.5px)
+     ------------------------------------------------------------------ */
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--font-body),system-ui,sans-serif;font-size:var(--body-md-font-size);
+    line-height:var(--body-md-line-height);letter-spacing:var(--body-letter-spacing);
+    color:var(--color-text-primary);background:var(--color-bg-secondary);}
+  h1,h2,h3{font-family:var(--font-heading);letter-spacing:var(--heading-letter-spacing);margin:0;}
+  p,ul{margin:0;}
+  em{font-style:normal;}
+
+  /* Text Style 매핑 (typography.md) */
+  .h-lg{font-size:var(--heading-lg-font-size);line-height:var(--heading-lg-line-height);font-weight:var(--heading-lg-font-weight);}
+  .h-md{font-size:var(--heading-md-font-size);line-height:var(--heading-md-line-height);font-weight:var(--heading-md-font-weight);}
+  .h-sm{font-size:var(--heading-sm-font-size);line-height:var(--heading-sm-line-height);font-weight:var(--heading-sm-font-weight);}
+  .h-xs{font-size:var(--heading-xs-font-size);line-height:var(--heading-xs-line-height);font-weight:var(--heading-xs-font-weight);}
+  .body-sm{font-size:var(--body-sm-font-size);line-height:var(--body-sm-line-height);}
+  .caption{font-size:var(--body-sm-font-size);line-height:var(--body-sm-line-height);color:var(--color-text-tertiary);}
+  .label{font-size:var(--body-sm-font-size);line-height:var(--body-sm-line-height);font-weight:var(--font-weight-medium);color:var(--color-text-tertiary);}
+  .medium{font-weight:var(--font-weight-medium);}
+
+  /* 아이콘 (icons.md §2): sm = 16px, stroke 1.5 */
+  .icon{width:16px;height:16px;flex:none;}
+  .icon--md{width:20px;height:20px;}
+
+  /* ── App Shell (layout.md §3.2): SNB 좌측 고정 + 콘텐츠 ── */
+  .app{display:grid;grid-template-columns:var(--snb-width) 1fr;min-height:100vh;}
+  .snb{background:var(--color-bg-primary);border-right:var(--border-width-sm) solid var(--color-border-secondary);
+    padding:var(--space-24) var(--space-16);display:flex;flex-direction:column;gap:var(--space-16);
+    position:sticky;top:0;height:100vh;overflow:auto;}
+  .snb-title{padding:0 var(--space-12);}
+  .toc,.toc ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--space-2);}
+  .toc a{display:block;padding:var(--space-8) var(--space-12);border-radius:var(--radius-md);
+    color:var(--color-text-secondary);text-decoration:none;
+    transition:background-color var(--motion-duration-instant) var(--motion-easing-standard);}
+  .toc a:hover{background:var(--color-bg-interactive-secondary-hover);}
+  .toc a:focus-visible{outline:2px solid var(--color-border-info);outline-offset:2px;}
+  .toc a[aria-current="location"]{background:var(--color-bg-interactive-primary);color:var(--color-text-interactive-inverse);}
+  .toc .d1 > a{padding-left:var(--space-24);}
+  .toc .d2 > a{padding-left:var(--space-40);color:var(--color-text-tertiary);}
+  .toc .group{margin-top:var(--space-12);}
+
+  /* ── Page Header (page-header.md, size md) ── */
+  .page-header{background:var(--color-bg-primary);border-bottom:var(--border-width-sm) solid var(--color-border-secondary);
+    padding:var(--space-24) 0;}
+  .container{max-width:var(--container-lg);margin:0 auto;padding:0 var(--grid-margin);}
+  .page-header .container{display:flex;flex-direction:column;gap:var(--space-4);}
+  .page-header .desc{color:var(--color-text-tertiary);}
+
+  /* ── 본문: 블록 리듬 (layout.md §2) ── */
+  .content{display:flex;flex-direction:column;gap:var(--layout-block-gap);padding-top:var(--space-32);padding-bottom:var(--space-64);}
+  .section{display:flex;flex-direction:column;gap:var(--layout-block-gap);margin-top:var(--space-40);}
+  .section-head{display:flex;flex-direction:column;gap:var(--space-4);}
+  .table-block{display:flex;flex-direction:column;gap:var(--space-8);}
+
+  /* 카드 = raised (elevation.md) */
+  .card{background:var(--color-bg-primary);border:var(--border-width-sm) solid var(--color-border-secondary);
+    border-radius:var(--radius-lg);padding:var(--space-24);box-shadow:var(--elevation-raised);
+    display:flex;flex-direction:column;gap:var(--space-16);}
+
+  /* 목표 */
+  .goals{display:grid;grid-template-columns:auto 1fr 1fr;gap:var(--space-24);align-items:center;}
+  .goal{display:flex;flex-direction:column;gap:var(--space-2);}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-16);}
+  .kpi{background:var(--color-bg-primary);border:var(--border-width-sm) solid var(--color-border-secondary);
+    border-radius:var(--radius-lg);padding:var(--space-24);box-shadow:var(--elevation-raised);
+    display:flex;flex-direction:column;gap:var(--space-8);}
+  .kpi .value{display:flex;align-items:baseline;gap:var(--space-4);}
+  .kpi .unit{font-size:var(--body-sm-font-size);font-weight:var(--font-weight-regular);color:var(--color-text-tertiary);}
+  .kpis + .caption{margin-top:calc(var(--space-16) * -1);}
+
+  /* 블록 1: 주장 + 수치 */
+  .claim{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-16);align-items:center;}
+  .claim-num{width:28px;height:28px;border-radius:var(--radius-rounded);background:var(--color-bg-tertiary);
+    color:var(--color-text-secondary);font-weight:var(--font-weight-medium);display:grid;place-items:center;}
+  .claim-fig{padding-left:var(--space-16);border-left:var(--border-width-sm) solid var(--color-border-secondary);
+    display:flex;flex-direction:column;gap:var(--space-2);min-width:180px;}
+  .neg{color:var(--color-text-danger);}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:var(--border-width-sm) solid var(--color-border-secondary);border-bottom:var(--border-width-sm) solid var(--color-border-secondary);}
+  .stat{display:flex;align-items:baseline;gap:var(--space-12);padding:var(--space-12) var(--space-16);}
+  .stat + .stat{border-left:var(--border-width-sm) solid var(--color-border-secondary);}
+  .stat .value{white-space:nowrap;}
+  .stat .value small{font-size:var(--body-sm-font-size);font-weight:var(--font-weight-regular);color:var(--color-text-tertiary);}
+  .stat .desc{color:var(--color-text-secondary);}
+  .stat .desc em{color:var(--color-text-primary);font-weight:var(--font-weight-medium);}
+
+  /* 표 (table.md): 목록은 표가 기본 표현 */
+  table{width:100%;border-collapse:collapse;font-size:var(--body-md-font-size);}
+  thead th{text-align:left;padding:var(--space-8) var(--space-12);color:var(--color-text-tertiary);
+    font-weight:var(--font-weight-regular);font-size:var(--body-sm-font-size);
+    border-bottom:var(--border-width-md) solid var(--color-border-secondary);}
+  tbody td{padding:var(--space-8) var(--space-12);border-bottom:var(--border-width-sm) solid var(--color-border-secondary);vertical-align:middle;}
+  tbody tr{transition:background-color var(--motion-duration-instant) var(--motion-easing-standard);}
+  tbody tr:hover{background:var(--color-bg-secondary);}
+  th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;}
+  td.bar-cell{width:40%;}
+  .bar-track{height:8px;border-radius:var(--radius-rounded);background:var(--color-bg-tertiary);overflow:hidden;}
+  .bar-fill{height:100%;border-radius:var(--radius-rounded);background:var(--color-bg-success);}
+  .bar-fill--none{background:var(--color-bg-danger);}
+
+  /* 상태 뱃지 — [미확인: 컴포넌트 부재 — Badge/Tag] examples/dashboard.html 의 .badge 패턴을 따름 */
+  .badge{display:inline-flex;padding:var(--space-2) var(--space-8);border-radius:var(--radius-rounded);
+    font-size:var(--body-sm-font-size);line-height:var(--body-sm-line-height);white-space:nowrap;}
+  .badge--ok{background:var(--color-bg-success-subtle);color:var(--color-text-success);}
+  .badge--none{background:var(--color-bg-danger-subtle);color:var(--color-text-danger);}
+
+  /* 결론 콜아웃 — Inline Alert info (feedback.md §3) */
+  .alert{display:flex;gap:var(--space-12);align-items:flex-start;padding:var(--space-12) var(--space-16);
+    background:var(--color-bg-info-subtle);border:var(--border-width-sm) solid var(--color-border-info);
+    border-radius:var(--radius-md);color:var(--color-text-primary);}
+  .alert .icon{color:var(--color-icon-info);margin-top:var(--space-2);}
+
+  /* 근거 접기 — 네이티브 details */
+  .evidence summary{list-style:none;display:inline-flex;align-items:center;gap:var(--space-4);cursor:pointer;
+    padding:var(--space-4) 0;border-radius:var(--radius-sm);color:var(--color-text-secondary);}
+  .evidence summary::-webkit-details-marker{display:none;}
+  .evidence summary:hover{color:var(--color-text-primary);}
+  .evidence summary:focus-visible{outline:2px solid var(--color-border-info);outline-offset:2px;}
+  .evidence summary .icon{transition:transform var(--motion-duration-quick) var(--motion-easing-standard);}
+  .evidence[open] summary .icon{transform:rotate(180deg);}
+  .evidence ul{margin-top:var(--space-8);padding-left:var(--space-16);display:flex;flex-direction:column;gap:var(--space-8);
+    color:var(--color-text-secondary);}
+  .evidence li b{color:var(--color-text-primary);font-weight:var(--font-weight-medium);}
+
+  /* 반응형 (layout.md §5): md(768) 미만 — SNB 숨김, 1열 */
+  @media (max-width:767px){
+    .app{grid-template-columns:1fr;}
+    .snb{display:none;}
+    .kpis,.stats{grid-template-columns:1fr;}
+    .stat + .stat{border-left:0;border-top:var(--border-width-sm) solid var(--color-border-secondary);}
+    .goals{grid-template-columns:1fr;}
+    .claim{grid-template-columns:auto 1fr;}
+    .claim-fig{grid-column:2;border-left:0;padding-left:0;}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SNB: 원본의 우측 플로팅 목차 → 좌측 고정 SNB (layout.md §3.2) -->
+  <aside class="snb" aria-label="목차">
+    <div class="snb-title label" data-i18n="enduser.training.nav.title">목차</div>
+    <nav>
+      <ul class="toc">
+        <li><a href="#sec-data" aria-current="location" data-i18n="enduser.training.nav.data">데이터 근거</a>
+          <ul>
+            <li class="d1"><a href="#blk1" data-i18n="enduser.training.nav.coverage">1 · 파워유저 커버리지</a></li>
+            <li class="d1"><a href="#blk2" data-i18n="enduser.training.nav.trend">2 · 추이</a></li>
+            <li class="d1"><a href="#blk3" data-i18n="enduser.training.nav.domestic">3 · 국내</a>
+              <ul>
+                <li class="d2"><a href="#blk3-1" data-i18n="enduser.training.nav.domestic.level">3.1 질문 수준</a></li>
+                <li class="d2"><a href="#fold-h2" data-i18n="enduser.training.nav.domestic.newcomer">3.2 신규 · 보직변경자</a></li>
+              </ul>
+            </li>
+            <li class="d1"><a href="#blk4" data-i18n="enduser.training.nav.overseas">4 · 해외</a></li>
+          </ul>
+        </li>
+        <li class="group"><a href="#sec-prog" data-i18n="enduser.training.nav.program">교육 프로그램</a>
+          <ul>
+            <li class="d1"><a href="#prog-a" data-i18n="enduser.training.nav.program.regular">A · 정례교육</a></li>
+            <li class="d1"><a href="#prog-b" data-i18n="enduser.training.nav.program.focus">B · 취약영역 집중교육</a></li>
+          </ul>
+        </li>
+        <li class="group"><a href="#sec-inst" data-i18n="enduser.training.nav.institution">제도화 및 공지</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- Page Header (page-header.md size md): Heading/lg + body/md description. 액션 없음 → primary 0 -->
+    <header class="page-header">
+      <div class="container">
+        <h1 class="h-lg" data-i18n="enduser.training.page.title">엔드유저 교육 운영 프레임</h1>
+        <p class="desc" data-i18n="enduser.training.page.desc">ERP 교육 운영 체계</p>
+      </div>
+    </header>
+
+    <div class="container content">
+
+      <!-- 목표 -->
+      <section class="card" aria-labelledby="goal-label">
+        <div class="goals">
+          <div id="goal-label" class="label" data-i18n="enduser.training.goal.label">목표</div>
+          <div class="goal"><span class="caption">GOAL 1</span><span class="h-xs">헬프데스크 콜 수 감소</span></div>
+          <div class="goal"><span class="caption">GOAL 2</span><span class="h-xs">FAQ 확충</span></div>
+        </div>
+      </section>
+
+      <!-- PART 1 · 데이터 근거 -->
+      <section class="section" id="sec-data" aria-labelledby="part1-title">
+        <div class="section-head">
+          <span class="label" data-i18n="enduser.training.part1.overline">PART 1</span>
+          <h2 id="part1-title" class="h-md" data-i18n="enduser.training.part1.title">데이터 근거</h2>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <span class="label" data-i18n="enduser.training.kpi.total">총 접수 건수</span>
+            <span class="value"><span class="h-md">2,293</span><span class="unit">건</span></span>
+          </div>
+          <div class="kpi">
+            <span class="label" data-i18n="enduser.training.kpi.monthly">월평균</span>
+            <span class="value"><span class="h-md">306</span><span class="unit">건/월</span></span>
+          </div>
+          <div class="kpi">
+            <span class="label" data-i18n="enduser.training.kpi.ratio">국내 : 해외</span>
+            <span class="value"><span class="h-md">73 : 26</span></span>
+          </div>
+        </div>
+        <p class="caption">헬프데스크 일반요청 + 데이터변경 2,293건 전수 (2026.01~08.28) · D-Sales 인사이동 734건 대조 · 순수 개선개발 제외</p>
+
+        <!-- 블록 1 -->
+        <article class="card" id="blk1" aria-labelledby="blk1-title">
+          <div class="claim">
+            <span class="claim-num" aria-hidden="true">1</span>
+            <h3 id="blk1-title" class="h-sm">파워유저 배치는 알맞게 되었지만, <em class="neg">여전히 부족한 커버리지</em></h3>
+            <div class="claim-fig">
+              <span class="h-md neg">62%</span>
+              <span class="caption">파워유저 없는 부서의 문의</span>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="value h-md">240<small>명</small></span>
+              <span class="desc body-sm">동화기업 요청자 <em>1건만 요청 80명</em></span>
+            </div>
+            <div class="stat">
+              <span class="value h-md neg">62<small>%</small></span>
+              <span class="desc body-sm">파워유저 <u>없는 부서</u>의 문의</span>
+            </div>
+            <div class="stat">
+              <span class="value h-md neg">76<small>%</small></span>
+              <span class="desc body-sm">파워유저 <u>아닌 사람</u>의 문의</span>
+            </div>
+          </div>
+
+          <!-- 원본의 막대 목록 → Table (design.md 제품 문맥: 목록은 표가 기본) -->
+          <div class="table-block">
+            <div class="label" data-i18n="enduser.training.blk1.table.title">접수 상위 15개 부서</div>
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="enduser.training.blk1.col.dept">부서</th>
+                  <th data-i18n="enduser.training.blk1.col.poweruser">파워유저</th>
+                  <th class="num" data-i18n="enduser.training.blk1.col.count">접수</th>
+                  <th data-i18n="enduser.training.blk1.col.share">비율</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>인사팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">101</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></td></tr>
+                <tr><td>회계팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">76</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></td></tr>
+                <tr><td>전략구매팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">76</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></td></tr>
+                <tr><td>외주관리팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">65</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:64%"></div></div></td></tr>
+                <tr><td>보드물류팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">56</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div></td></tr>
+                <tr><td>재무팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">45</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></td></tr>
+                <tr><td>화학영업팀</td><td><span class="badge badge--none" data-i18n="enduser.training.badge.none">없음</span></td><td class="num">44</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill--none" style="width:44%"></div></div></td></tr>
+                <tr><td>건장재물류팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">40</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div></td></tr>
+                <tr><td>HRBP팀</td><td><span class="badge badge--none" data-i18n="enduser.training.badge.none">없음</span></td><td class="num">34</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill--none" style="width:34%"></div></div></td></tr>
+                <tr><td>경영관리팀</td><td><span class="badge badge--none" data-i18n="enduser.training.badge.none">없음</span></td><td class="num">31</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill--none" style="width:31%"></div></div></td></tr>
+                <tr><td>총무팀</td><td><span class="badge badge--none" data-i18n="enduser.training.badge.none">없음</span></td><td class="num">30</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill--none" style="width:30%"></div></div></td></tr>
+                <tr><td>마루생산팀</td><td><span class="badge badge--ok" data-i18n="enduser.training.badge.poweruser">파워유저</span></td><td class="num">28</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div></td></tr>
+                <tr><td>사원관계팀</td><td><span class="badge badge--none" data-i18n="enduser.training.badge.none">없음</span></td><td class="num">28</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill--none" style="width:28%"></div></div></td></tr>
+                <tr><td>세무팀</td><td><span class="badge badge--none" data-i18n="enduser.training.badge.none">없음</span></td><td class="num">26</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill--none" style="width:26%"></div></div></td></tr>
+                <tr><td>제조디지털기획팀</td><td><span class="badge badge--none" data-i18n="enduser.training.badge.none">없음</span></td><td class="num">25</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill--none" style="width:25%"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 결론 (Inline Alert · info) -->
+          <div class="alert" role="note">
+            <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <p class="medium">13명이 닿는 범위는 최대 38%, 나머지는 엔드유저 교육으로</p>
+          </div>
+
+          <details class="evidence">
+            <summary class="body-sm medium">
+              <span data-i18n="enduser.training.evidence.toggle">근거 보기</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <ul class="body-sm">
+              <li>파워유저를 둔 9개 부서가 <b>상위 10개 중 7개</b>. 배치 대상은 데이터와 부합한다.</li>
+              <li>그러나 파워유저 없는 부서에서 <b>62%</b>가 나온다. 화학영업 44 · HRBP 34 · 경영관리 31 · 총무 30 · 사원관계 28 · 세무 26.</li>
+              <li>파워유저가 있는 부서의 문의는 <b>38%</b>. 파워유저 없는 국내 법인도 있다 (동화일렉(한국) 158 · 한국일보 86).</li>
+            </ul>
+          </details>
+        </article>
+      </section>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>
