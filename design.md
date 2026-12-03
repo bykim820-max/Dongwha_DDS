@@ -142,7 +142,7 @@ Figma → 코드 변환 시 다음 순서를 따른다.
 3. 토큰 추출       — Figma 변수 → Semantic 토큰명
 4. 상태 정의       — foundations/state.md 기준 셀렉터 작성
 5. 타이포 적용     — Text Style 이름 → 클래스 매핑
-6. 모션 적용       — foundations/motion.md §9 우선순위 따르기
+6. 모션 적용       — foundations/motion.md §10 우선순위 따르기
 7. 문구 작성       — foundations/writing.md §10 · i18n.md §11 우선순위 따르기
 8. 검증           — 임의 px/hex·하드코딩 문자열 잔존 여부 확인
 ```
