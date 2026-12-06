@@ -24,7 +24,7 @@
 | ☑️ **라이팅 체크리스트** | [foundations/writing-checklist.md](./foundations/writing-checklist.md) | 리뷰·PR용 1장 점검표 (30초 스캔 · 즉시 반려 · 빠른 교정표) |
 | 🌐 **다국어(i18n)** | [foundations/i18n.md](./foundations/i18n.md) | 문자열 키, 확장률, ICU 복수형, 날짜·숫자·통화, 한↔영 대응 |
 | 🧪 **라이팅 샘플** | [examples/writing.html](./examples/writing.html) | 거래처 관리 화면 5가지 상황 — 규칙 위반 ↔ DDS 적용 비교 (한/영 토글) |
-| 🧭 **비개발자 선적용 가이드** | [guides/index.html](./guides/index.html) — 여는 법은 [안내](./guides/non-developer-guide.md) | 기획자·디자이너·PM용 한 장짜리 HTML 길잡이 — 부품 고르기 · 복사용 템플릿(복사 버튼) · AI 요청 문구 · 5분 점검표. 자세한 규칙은 원문 문서로 연결 |
+| 🧭 **DDS 적용 가이드** | [guides/index.html](./guides/index.html) — 여는 법은 [안내](./guides/non-developer-guide.md) | 하는 일별(AI로 화면 만들기 · 화면 정의 · Figma · 코드) 한 장짜리 HTML 길잡이 — 부품 고르기 · 복사용 템플릿(복사 버튼) · AI 요청 문구 · 5분 점검표 · Figma 사용법 · 토큰 넣기. 자세한 규칙은 원문 문서로 연결 |
 
 ---
 
@@ -90,7 +90,7 @@ Dongwha_DDS/
 │   ├── feedback.md          ← Toast · Alert · Spinner · Progress · Empty
 │   ├── overlay.md           ← Modal · Sheet · Drawer · Popover · Menu
 │   └── navigation.md        ← Tabs · Segmented Control · Breadcrumb
-├── guides/                  ← 비개발자 선적용 가이드 페이지 index.html (기획자·디자이너·PM)
+├── guides/                  ← DDS 적용 가이드 페이지 index.html (하는 일별 — AI · 화면 정의 · Figma · 코드)
 ├── scripts/                 ← build_tokens.py (토큰 빌드) · check_hardcoding.py (하드코딩 검사)
 ├── .github/workflows/       ← validate.yml (하드코딩 검사 + 빌드 검증 CI)
 ├── dist/                    ← 생성물: tokens.css · tokens.resolved.json · tokens.tailwind.js

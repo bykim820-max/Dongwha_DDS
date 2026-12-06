@@ -97,7 +97,7 @@
 
 | 문서 | 내용 |
 |------|------|
-| [비개발자 선적용 가이드](./guides/index.html) | 기획자·디자이너·PM용 한 장짜리 HTML 길잡이 — 부품 고르기 · 복사용 템플릿(복사 버튼) · AI 요청 문구 · 5분 점검표. 자세한 규칙은 원문 문서로 연결 |
+| [DDS 적용 가이드](./guides/index.html) | 하는 일별(AI로 화면 만들기 · 화면 정의 · Figma · 코드) 한 장짜리 HTML 길잡이 — 부품 고르기 · 복사용 템플릿(복사 버튼) · AI 요청 문구 · 5분 점검표 · Figma 사용법 · 토큰 넣기. 자세한 규칙은 원문 문서로 연결 |
 | [MIGRATION.md](./MIGRATION.md) | **소비 시스템용** — 버전 규칙(SemVer) · 가져가기 · 갱신 절차 · 버전별 대응표 |
 | [CHANGELOG.md](./CHANGELOG.md) | 버전별 변경 이력. 추가 · 변경(값) · ⚠️ 확인 필요(코드 수정) 3단 |
 | [AGENTS.md](./AGENTS.md) | **AI 에이전트용** — 읽는 순서 · 절대 규칙 · 작업 절차 · 검증. 이 저장소를 여는 에이전트의 진입점 (`CLAUDE.md`가 임포트) |
@@ -253,6 +253,7 @@ DDS 산출물은 **절제되고 신뢰감 있는 톤**을 유지한다. 아래�
   - **Button variant 이름이 문서와 Figma가 다르다.** 문서는 6종(`primary` · `secondary` · `tertiary` · `outline` · `danger` · `link`), Figma `button`은 `type`(Primary · Secondary) × `style`(filled · outlined · Transparent). 둘의 대응표가 없다 `[미확인]`
   - **Figma 변형 이름 오타** — `switch`의 `Checked=Ture`, `icon button`의 `selected=ture`
   - **Figma 텍스트 스타일 일부가 Light 굵기.** `Heading/md` · `sm` · `xs`, `body/lg/semibold`(이름은 semibold인데 Light) — [typography.md §8](./foundations/typography.md) "라이트 직접 사용 금지"와 어긋난다
+- **긴 글용 줄 높이 · 고정폭 글꼴 토큰 없음 (2026-12-04, 가이드 페이지 점검 중 확인).** `--body-md-line-height`는 14px 글자에 16px로 짧은 UI 라벨용이라 설명문이 빽빽하다. 가이드 페이지는 본문 `1.6` · 코드 블록 `1.7`을 쓰고 `dds-allow`로 표시했다. 코드 블록 글꼴도 시스템 고정폭 글꼴을 쓴다 `[미확인: 토큰 부재]`. 재개 시 장문용 줄 높이 · mono 글꼴 토큰 후보
 - 토큰 값은 W3C Design Tokens 형식 export 파일(`./foundations/DDS_tokens_w3c.json`)에서 확인 가능. `get_variable_defs`는 노드 선택이 필요해 MCP 경유로는 일부 토큰만 수집되므로, 전체 토큰은 export 파일을 기준으로 함.
 
 ---

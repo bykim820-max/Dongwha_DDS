@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DDS 선적용 가이드</title>
+<title>DDS 적용 가이드</title>
 <link rel="stylesheet" href="../dist/tokens.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 <style>
   /* 가이드 페이지 = DDS 소비 예시. semantic var()만 사용 → 라이트/다크 자동 대응 */
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{margin:0;font-family:var(--font-body),system-ui,sans-serif;font-size:var(--body-md-font-size);line-height:1.6;
+  body{margin:0;font-family:var(--font-body),system-ui,sans-serif;font-size:var(--body-md-font-size);line-height:1.6; /* dds-allow: 장문 읽기용 줄 높이 — 토큰 부재 (body-md 16px는 짧은 UI 라벨용) */
     letter-spacing:var(--body-letter-spacing);color:var(--color-text-primary);background:var(--color-bg-secondary);}
   .ic{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;}
   a{color:var(--color-text-info);text-underline-offset:var(--space-2);}
@@ -39,12 +39,12 @@
   .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-2);}
   .toc a{display:block;padding:var(--space-6) var(--space-10);border-radius:var(--radius-md);color:var(--color-text-secondary);text-decoration:none;font-size:var(--body-sm-font-size);line-height:var(--body-sm-line-height);}
   .toc a:hover{background:var(--color-bg-interactive-secondary-hover);color:var(--color-text-primary);}
-  .toc a[aria-current="true"]{color:var(--color-text-primary);font-weight:var(--font-weight-semibold);background:var(--color-bg-primary);box-shadow:inset var(--border-width-md) 0 0 var(--color-bg-interactive-primary);}
+  .toc a[aria-current="true"]{color:var(--color-text-primary);font-weight:var(--font-weight-semibold);background:var(--color-bg-primary);}
 
   main{min-width:0;max-width:var(--container-md);display:flex;flex-direction:column;gap:var(--layout-section-gap);}
   section{display:flex;flex-direction:column;gap:var(--space-16);scroll-margin-top:calc(var(--topbar-h) + var(--space-16));}
   .sec-head{display:flex;flex-direction:column;gap:var(--space-6);padding-bottom:var(--space-12);border-bottom:var(--border-width-sm) solid var(--color-border-secondary);}
-  .eyebrow{font-size:var(--body-sm-font-size);color:var(--color-text-success);font-weight:var(--font-weight-semibold);}
+  .eyebrow{font-size:var(--body-sm-font-size);color:var(--color-text-secondary);font-weight:var(--font-weight-semibold);}
   .h1{font-size:var(--heading-xl-font-size);line-height:var(--heading-xl-line-height);font-weight:var(--font-weight-bold);}
   .h2{font-size:var(--heading-md-font-size);line-height:var(--heading-md-line-height);font-weight:var(--font-weight-bold);}
   .h3{font-size:var(--heading-xs-font-size);line-height:var(--heading-xs-line-height);font-weight:var(--font-weight-semibold);}
@@ -57,7 +57,7 @@
   .hero{display:flex;flex-direction:column;gap:var(--space-16);}
   .rules{counter-reset:r;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-12);}
   .rules li{counter-increment:r;display:grid;grid-template-columns:28px 1fr;gap:var(--space-12);align-items:start;}
-  .rules li::before{content:counter(r);width:28px;height:28px;border-radius:var(--radius-rounded);display:grid;place-items:center;background:var(--color-bg-success-subtle);color:var(--color-text-success);font-weight:var(--font-weight-bold);font-size:var(--body-sm-font-size);}
+  .rules li::before{content:counter(r);width:28px;height:28px;border-radius:var(--radius-rounded);display:grid;place-items:center;background:var(--color-bg-info-subtle);color:var(--color-text-info);font-weight:var(--font-weight-bold);font-size:var(--body-sm-font-size);} /* 단계 번호 — 한 색(info). 라이트 7.5:1 · 다크 5.3:1 */
 
   /* Table */
   .tw{overflow-x:auto;border:var(--border-width-sm) solid var(--color-border-secondary);border-radius:var(--radius-lg);background:var(--color-bg-primary);}
@@ -79,7 +79,7 @@
   /* 템플릿 (복사 가능) */
   .tpl{border-radius:var(--radius-lg);border:var(--border-width-sm) solid var(--color-border-secondary);background:var(--color-bg-primary);overflow:hidden;}
   .tpl-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding:var(--space-8) var(--space-12);background:var(--color-bg-tertiary);font-size:var(--body-sm-font-size);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);}
-  .tpl pre{margin:0;padding:var(--space-16);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--body-sm-font-size);line-height:1.7;white-space:pre;color:var(--color-text-primary);} /* [미확인: 토큰 부재 — 고정폭 글꼴] */
+  .tpl pre{margin:0;padding:var(--space-16);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--body-sm-font-size);line-height:1.7; /* dds-allow: 코드 블록 줄 높이 — 토큰 부재 */ white-space:pre;color:var(--color-text-primary);} /* [미확인: 토큰 부재 — 고정폭 글꼴] */
   .copy[data-done="true"]{color:var(--color-text-success);border-color:var(--color-border-success);}
   .tpls{display:flex;flex-direction:column;gap:var(--space-12);}
 
@@ -90,6 +90,35 @@
   .check input:checked + span{color:var(--color-text-tertiary);text-decoration:line-through;}
   .check-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);}
   .count{font-size:var(--body-sm-font-size);color:var(--color-text-tertiary);}
+
+  /* 하는 일 카드 색 — accent는 아이콘 타일에만 (글자 X). 라이트: bold, 다크: 기본색 → 4색 모두 연한 면 위 3:1 이상 */
+  .acc-violet{--acc-sub:var(--color-accent-violet-subtle);--acc-ic:var(--color-accent-violet-bold);}
+  .acc-cyan{--acc-sub:var(--color-accent-cyan-subtle);--acc-ic:var(--color-accent-cyan-bold);}
+  .acc-pink{--acc-sub:var(--color-accent-pink-subtle);--acc-ic:var(--color-accent-pink-bold);}
+  .acc-orange{--acc-sub:var(--color-accent-orange-subtle);--acc-ic:var(--color-accent-orange-bold);}
+  [data-theme="dark"] .acc-violet{--acc-ic:var(--color-accent-violet);}
+  [data-theme="dark"] .acc-cyan{--acc-ic:var(--color-accent-cyan);}
+  [data-theme="dark"] .acc-pink{--acc-ic:var(--color-accent-pink);}
+  [data-theme="dark"] .acc-orange{--acc-ic:var(--color-accent-orange);}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .acc-violet{--acc-ic:var(--color-accent-violet);}
+    :root:not([data-theme="light"]) .acc-cyan{--acc-ic:var(--color-accent-cyan);}
+    :root:not([data-theme="light"]) .acc-pink{--acc-ic:var(--color-accent-pink);}
+    :root:not([data-theme="light"]) .acc-orange{--acc-ic:var(--color-accent-orange);}
+  }
+  .tile{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:var(--radius-lg);background:var(--acc-sub);color:var(--acc-ic);}
+  .tile .ic{width:20px;height:20px;}
+
+  /* 하는 일 고르기 */
+  .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12);margin:0;padding:0;list-style:none;}
+  .role{display:grid;grid-template-columns:40px 1fr 16px;gap:var(--space-4) var(--space-12);align-items:center;height:100%;padding:var(--space-16);border:var(--border-width-sm) solid var(--color-border-secondary);border-radius:var(--radius-lg);background:var(--color-bg-primary);color:var(--color-text-primary);text-decoration:none;
+    transition:background-color var(--motion-duration-instant) var(--motion-easing-standard);}
+  .role:hover{background:var(--color-bg-interactive-secondary-hover);}
+  .role:hover .arrow{color:var(--acc-ic);}
+  .role .tile{grid-column:1;grid-row:1 / span 2;}
+  .role .who{grid-column:2;font-weight:var(--font-weight-semibold);}
+  .role .what{grid-column:2;font-size:var(--body-sm-font-size);line-height:var(--body-sm-line-height);color:var(--color-text-secondary);}
+  .role .arrow{grid-column:3;grid-row:1 / span 2;color:var(--color-icon-secondary);}
 
   footer.end{font-size:var(--body-sm-font-size);color:var(--color-text-tertiary);border-top:var(--border-width-sm) solid var(--color-border-secondary);padding-top:var(--space-16);}
 
@@ -103,6 +132,7 @@
     .toc summary::-webkit-details-marker{display:none;}
     .toc > nav{padding:0 var(--space-8) var(--space-12);}
     .qa li{grid-template-columns:1fr;gap:var(--space-2);}
+    .roles{grid-template-columns:minmax(0,1fr);}
     .card{padding:var(--space-16);}
   }
   @media (prefers-reduced-motion: reduce){
@@ -118,14 +148,19 @@
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
 </svg>
 
 <header class="bar">
-  <div class="brand"><span class="mark" aria-hidden="true">D</span>DDS 선적용 가이드 <span class="ver">v2.6.0</span></div>
+  <div class="brand"><span class="mark" aria-hidden="true">D</span>DDS 적용 가이드 <span class="ver">v2.6.0</span></div>
   <div class="bar-actions">
     <a class="btn btn--ghost hide-m" href="../index.html"><svg class="ic"><use href="#i-grid"/></svg>컴포넌트 쇼케이스</a>
-    <button class="btn" type="button" id="theme" aria-pressed="false"><svg class="ic" id="theme-ic"><use href="#i-moon"/></svg><span id="theme-lbl">다크</span></button>
+    <button class="btn" type="button" id="theme"><svg class="ic" id="theme-ic"><use href="#i-moon"/></svg><span id="theme-lbl">다크 모드로 보기</span></button>
   </div>
 </header>
 
@@ -134,11 +169,14 @@
     <summary><span>목차</span><svg class="ic"><use href="#i-menu"/></svg></summary>
     <nav aria-label="가이드 목차">
       <ol>
-        <li><a href="#start">30초 요약</a></li>
+        <li><a href="#roles">하는 일 고르기</a></li>
+        <li><a href="#s0">0. 처음 시작하기</a></li>
         <li><a href="#s1">1. 이 자리에 뭘 쓰지?</a></li>
         <li><a href="#s2">2. 복사용 템플릿</a></li>
         <li><a href="#s3">3. AI에게 요청하기</a></li>
         <li><a href="#s4">4. 넘기기 전 점검</a></li>
+        <li><a href="#designer">Figma에서 그리기</a></li>
+        <li><a href="#dev">코드에 넣기</a></li>
         <li><a href="#s5">5. 더 자세히</a></li>
       </ol>
     </nav>
@@ -148,22 +186,111 @@
 
     <div class="hero">
       <div class="sec-head">
-        <span class="eyebrow">기획자 · 디자이너 · PM용 한 장</span>
-        <h1 class="h1">DDS 선적용 가이드</h1>
-        <p class="lead">기획서 · 화면 정의서 · 시안에 DDS(Dongwha Design System) 규칙을 미리 적용하기 위한 페이지입니다. <strong>고르고 · 복사하고 · 점검하는 것</strong>만 담았습니다. 자세한 규칙은 <a href="#s5">5. 더 자세히</a>의 원문 문서에 있습니다.</p>
+        <span class="eyebrow">누구나 · 하는 일별 한 장</span>
+        <h1 class="h1">DDS 적용 가이드</h1>
+        <p class="lead">DDS(Dongwha Design System)를 화면 정의 · 시안 · 코드 · AI 작업에 적용하는 방법입니다. <strong>고르고 · 복사하고 · 점검하는 것</strong>만 담았습니다. 자세한 규칙은 <a href="#s5">5. 더 자세히</a>의 원문 문서에 있습니다.</p>
       </div>
 
-      <section id="start" class="card">
-        <h2 class="h3">30초 요약 — 이 5가지만 지키면 대부분 맞습니다</h2>
-        <ol class="rules">
-          <li><span><strong>색 · 크기는 이름으로.</strong> <code>#14BC62</code>, <code>13px</code> 대신 <code>Color/bg/interactive/primary</code>, <code>spacing/12</code></span></li>
-          <li><span><strong>아이콘 자리에 이모지 금지.</strong> 라인 아이콘 이름(<code>user</code>, <code>bell_on</code>)으로 적습니다</span></li>
-          <li><span><strong>초록(primary) 버튼은 화면에 하나.</strong> 나머지는 회색 · 글자 버튼</span></li>
-          <li><span><strong>버튼은 동사로.</strong> <code>확인</code> · <code>예</code> · <code>OK</code> 대신 <code>저장</code> · <code>삭제</code> · <code>거래처 등록</code></span></li>
-          <li><span><strong>오류 문구에는 다음에 할 일.</strong> "오류가 발생했습니다" 단독 금지 → "저장하지 못했습니다. 다시 시도해 주세요."</span></li>
-        </ol>
+      <div class="note"><svg class="ic"><use href="#i-info"/></svg><div>
+        <p><strong>처음이면 <a href="#s0">0. 처음 시작하기</a>부터 보세요.</strong> 무엇을 받고, Claude에 어떻게 넣는지 클릭 순서대로 적었습니다. 10분이면 첫 화면을 만들 수 있습니다.</p>
+      </div></div>
+
+      <section id="roles" class="card">
+        <h2 class="h3">지금 무엇을 하나요?</h2>
+        <p class="lead">직무가 아니라 지금 하는 일로 고르세요. 여러 개에 해당하면 모두 보면 됩니다.</p>
+        <ul class="roles">
+          <li><a class="role acc-violet" href="#s3"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><span class="who">AI로 화면 만들기</span><span class="what">문서를 첨부하고 요청 문구 복사하기 → 3번</span><svg class="ic arrow"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="role acc-cyan" href="#s1"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span><span class="who">화면 정의하기</span><span class="what">부품 · 문구를 정하고 템플릿 채우기 → 1 · 2번</span><svg class="ic arrow"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="role acc-pink" href="#designer"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-pen"/></svg></span><span class="who">Figma에서 그리기</span><span class="what">DDS 라이브러리로 시안 만들기</span><svg class="ic arrow"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="role acc-orange" href="#dev"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-code"/></svg></span><span class="who">코드에 넣기</span><span class="what">토큰 파일을 프로젝트에 넣고 이름으로 쓰기</span><svg class="ic arrow"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+        <p class="lead">무엇을 하든 넘기기 전에는 <a href="#s4">4번 점검</a>을 훑습니다.</p>
       </section>
+
     </div>
+
+    <section id="s0">
+      <div class="sec-head"><span class="eyebrow">0</span><h2 class="h2">처음 시작하기 — Claude로 첫 화면 만들기</h2></div>
+      <p>설치할 것은 없습니다. <strong>파일 3개를 받아 Claude에 한 번 넣어 두면</strong>, 그다음부터는 만들고 싶은 화면만 말하면 됩니다.</p>
+
+      <div class="sub">
+        <h3 class="h3">1단계 · 파일 3개 받기</h3>
+        <ol class="rules">
+          <li><span><strong>동화Lab의 DDS 페이지를 엽니다.</strong> 파일이 한 줄씩 목록으로 보입니다.</span></li>
+          <li><span>아래 <strong>3개만</strong> 찾아서, 줄 오른쪽 끝의 <strong>내려받기 아이콘</strong>을 누릅니다. 컴퓨터의 <strong>다운로드 폴더</strong>에 저장됩니다.</span></li>
+        </ol>
+        <div class="tw"><table>
+          <thead><tr><th>파일</th><th>무엇인가</th></tr></thead>
+          <tbody>
+            <tr><td><code>AGENTS.md</code></td><td>AI가 지켜야 할 규칙. <strong>가장 중요합니다</strong></td></tr>
+            <tr><td><code>design.md</code></td><td>DDS가 어떤 시스템을 위한 것인지 (사내 업무 화면)</td></tr>
+            <tr><td><code>tokens.css</code></td><td>실제 색 · 간격 값. AI가 색을 지어내지 않게 합니다</td></tr>
+          </tbody>
+        </table></div>
+        <p>다른 파일 40여 개는 받지 않아도 됩니다. 만들 화면에 아래가 들어가면 <strong>그것만</strong> 더 받습니다.</p>
+        <div class="tw"><table>
+          <thead><tr><th>화면에 이것이 있으면</th><th>더 받을 파일</th></tr></thead>
+          <tbody>
+            <tr><td>버튼 (거의 모든 화면)</td><td><code>button.md</code></td></tr>
+            <tr><td>입력칸 · 등록 폼</td><td><code>input.md</code></td></tr>
+            <tr><td>목록 · 표</td><td><code>table.md</code></td></tr>
+            <tr><td>팝업 · 확인창</td><td><code>overlay.md</code></td></tr>
+            <tr><td>안내 · 오류 문구</td><td><code>writing.md</code></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="sub">
+        <h3 class="h3">2단계 · Claude에 한 번 넣어 두기 (프로젝트)</h3>
+        <p>Claude의 <strong>프로젝트</strong>에 파일을 넣어 두면 그 안의 모든 대화가 DDS 규칙을 압니다. 처음 한 번만 하면 됩니다.</p>
+        <ol class="rules">
+          <li><span><strong>claude.ai</strong>에 들어가 왼쪽 메뉴의 <strong>프로젝트</strong>를 누르고, <strong>새 프로젝트</strong>를 만듭니다. 이름은 <code>DDS 화면 만들기</code></span></li>
+          <li><span>프로젝트 화면 오른쪽의 <strong>파일 추가</strong>에 1단계에서 받은 파일을 <strong>모두 끌어다 놓습니다</strong> (다운로드 폴더에서 바로)</span></li>
+          <li><span>같은 곳의 <strong>프로젝트 지침</strong>(instructions)에 아래 문구를 그대로 붙여넣고 저장합니다</span></li>
+        </ol>
+        <div class="tpls">
+          <div class="tpl"><div class="tpl-head"><span>프로젝트 지침 — 한 번만 붙여넣기</span><button class="btn copy" type="button">복사</button></div><pre>이 프로젝트에서 만드는 화면은 모두 Dongwha Design System(DDS)을 따른다.
+화면을 만들기 전에 프로젝트 파일의 AGENTS.md를 먼저 읽고 그 규칙대로 만든다.
+- 색 · 간격은 tokens.css의 토큰 이름(var(--…))만 쓰고, 색상 코드나 px를 직접 쓰지 않는다
+- 초록(primary) 버튼은 화면에 1개
+- 버튼은 동사로 쓰고 "확인 / 예 / OK"는 쓰지 않는다
+- 이모지를 아이콘으로 쓰지 않는다
+- 문서에 없는 것은 지어내지 말고 [미확인: 무엇]으로 표시한다
+- 결과는 브라우저에서 바로 열리는 HTML 한 파일로 만든다
+- 끝나면 사용한 부품 · 초록 버튼 개수 · [미확인] 목록을 알려준다</pre></div>
+        </div>
+        <p class="lead">프로젝트를 쓰지 않을 때는 대화마다 채팅창 왼쪽 아래 <strong>+ 버튼</strong>으로 같은 파일을 첨부하고, 위 지침을 요청 앞에 붙이면 됩니다.</p>
+      </div>
+
+      <div class="sub">
+        <h3 class="h3">3단계 · 화면 요청하기</h3>
+        <ol class="rules">
+          <li><span>프로젝트 안에서 <strong>새 대화</strong>를 엽니다</span></li>
+          <li><span>아래 문구를 복사해 <strong>[ ] 안만</strong> 바꿔서 보냅니다. 화면 정의서가 있으면 [들어갈 것]에 그대로 붙여넣어도 됩니다</span></li>
+          <li><span>오른쪽에 화면이 나타납니다. 고칠 곳은 <strong>말로</strong> 요청합니다 — "저장 버튼을 오른쪽 아래로", "목록에 담당자 열 추가"</span></li>
+        </ol>
+        <div class="tpls">
+          <div class="tpl"><div class="tpl-head"><span>첫 요청 — [ ]만 바꾸기</span><button class="btn copy" type="button">복사</button></div><pre>DDS 규칙대로 아래 화면을 만들어줘.
+
+■ 화면: [거래처 등록]
+■ 유형: [목록 / 상세 / 등록·수정 폼 / 대시보드 중 하나]
+■ 들어갈 것: [거래처명(필수), 사업자번호, 담당자, 연락처 / 저장 · 취소 버튼]
+■ 상태: [저장 실패했을 때 오류 문구도 보여줘]</pre></div>
+        </div>
+        <ul class="list">
+          <li>"예쁘게 · 깔끔하게 · 세련되게"는 쓰지 않습니다 — AI가 자기 취향으로 채웁니다. <strong>무엇이 들어가는지</strong>만 적으세요.</li>
+          <li>결과는 넘기기 전에 <a href="#s4">4. 넘기기 전 점검</a>으로 5분만 확인합니다.</li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <h3 class="h3">Claude Code · Cursor를 쓴다면</h3>
+        <ul class="list">
+          <li><strong>ITSM처럼 DDS가 이미 들어간 프로젝트</strong>는 파일을 따로 넣지 않아도 됩니다. 그 프로젝트 폴더에서 열고 화면만 요청하면 규칙이 적용됩니다.</li>
+          <li><strong>그 밖의 폴더</strong>에서는 1단계 파일을 작업 폴더에 넣고, 요청할 때 <code>@AGENTS.md</code>처럼 파일 이름을 적어 "먼저 읽고 만들어줘"라고 합니다.</li>
+        </ul>
+      </div>
+    </section>
 
     <section id="s1">
       <div class="sec-head"><span class="eyebrow">1</span><h2 class="h2">이 자리에 뭘 쓰지?</h2></div>
@@ -303,13 +430,13 @@
       </div>
       <ul class="list">
         <li>"예쁘게 · 깔끔하게" 같은 말은 넣지 않습니다 — AI가 자기 취향으로 채웁니다.</li>
-        <li>AI가 남긴 <code>[미확인]</code>은 AI 잘못이 아니라 <strong>문서에 답이 없는 것</strong>입니다. DDS 담당자에게 전달하세요.</li>
+        <li>AI가 남긴 <code>[미확인]</code>은 AI 잘못이 아니라 <strong>문서에 답이 없는 것</strong>입니다. 스마트워크팀에 전달하세요.</li>
       </ul>
     </section>
 
     <section id="s4">
       <div class="sec-head"><span class="eyebrow">4</span><h2 class="h2">넘기기 전 점검</h2></div>
-      <p>기획서 · 시안 · AI 결과물을 넘기기 전에 훑으세요. 체크 표시는 이 화면에서만 쓰이고 저장되지 않습니다.</p>
+      <p>기획서 · 시안 · AI 결과물을 넘기기 전에 훑으세요. <strong>만들기 전에 한 번 읽어 두면 DDS 규칙 요약</strong>이 됩니다. 체크 표시는 이 화면에서만 쓰이고 저장되지 않습니다.</p>
       <div class="card checkgroup">
         <div class="check-head"><h3 class="h3">5분 점검</h3><span class="count" aria-live="polite"></span></div>
         <ul class="check">
@@ -325,6 +452,72 @@
           <li><label><input type="checkbox" /><span>버튼 · 라벨 폭을 <strong>고정하지 않았다</strong> (영어로 바뀌면 최대 +80% 늘어남)</span></label></li>
         </ul>
       </div>
+    </section>
+
+    <section id="designer">
+      <div class="sec-head"><span class="eyebrow">Figma</span><h2 class="h2">Figma에서 그리기</h2></div>
+      <ol class="rules">
+        <li><span><strong>라이브러리를 켭니다.</strong> Figma 에셋 패널의 라이브러리에서 <a href="https://www.figma.com/design/tDGeNJRNR2vCZu5bVdmoNc/2026_DDS_v2_%EB%B0%B0%ED%8F%AC%EC%9A%A9"><code>2026_DDS_v2_배포용</code></a>을 켭니다.</span></li>
+        <li><span><strong>색은 변수, 글자는 텍스트 스타일, 부품은 라이브러리 컴포넌트로만.</strong> 색상 코드 · 크기를 직접 입력하지 않습니다. 코드도 같은 이름으로 만들어집니다.</span></li>
+        <li><span><strong>「DDS v2.6 정리본」 페이지를 봅니다.</strong> <code>배포용 ver.1_2025_08</code> 페이지는 구버전이라 참고하지 않습니다.</span></li>
+        <li><span><strong>넘기기 전에</strong> <a href="#s2">2번 스타일 지정 템플릿</a>으로 쓴 이름을 적고, <a href="#s4">4번 점검</a>을 훑습니다.</span></li>
+      </ol>
+      <div class="tw"><table>
+        <thead><tr><th>라이브러리에 없거나 다른 것</th><th>이렇게 합니다</th></tr></thead>
+        <tbody>
+          <tr><td>Tabs · Segmented · Breadcrumb</td><td>라이브러리에 없습니다. <a href="../components/navigation.md">navigation.md</a> 사양대로 그리고 "DDS 사양 준수"라고 적습니다</td></tr>
+          <tr><td>Table · 제품용 Page Header</td><td>컴포넌트가 없습니다. <a href="../components/table.md">table.md</a> · <a href="../components/page-header.md">page-header.md</a> 사양대로 그립니다</td></tr>
+          <tr><td>다크 모드</td><td>Figma 변수에는 라이트만 있습니다. 다크 값은 토큰 파일에만 있어 코드에서 자동으로 바뀝니다</td></tr>
+          <tr><td>Button 변형 이름</td><td>Figma(type × style)와 문서(primary · secondary …) 이름이 다릅니다. 시안에는 문서 이름으로 적습니다</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="dev">
+      <div class="sec-head"><span class="eyebrow">코드</span><h2 class="h2">코드에 넣기</h2></div>
+      <p>DDS는 CSS 변수 파일 하나(<code>tokens.css</code>)로 들어갑니다. 색 · 간격 · 글자 크기 · 라이트/다크가 모두 들어 있습니다. 동화Lab DDS 묶음의 <code>dist/</code> 폴더에서 받습니다.</p>
+      <div class="sub">
+        <h3 class="h3">새 프로젝트 — 3단계</h3>
+        <div class="tpls">
+          <div class="tpl"><div class="tpl-head"><span>① 넣고 버전 적기 (터미널)</span><button class="btn copy" type="button">복사</button></div><pre>mkdir -p src/styles/dds
+cp ~/Downloads/tokens.css src/styles/dds/tokens.css
+echo "2.6.0" &gt; src/styles/dds/DDS_VERSION</pre></div>
+          <div class="tpl"><div class="tpl-head"><span>② 불러오고 이름으로 쓰기 (CSS)</span><button class="btn copy" type="button">복사</button></div><pre>@import "./styles/dds/tokens.css";
+
+.btn-primary {
+  background: var(--color-bg-interactive-primary);
+  color: var(--color-text-interactive-inverse);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-md);
+}</pre></div>
+          <div class="tpl"><div class="tpl-head"><span>③ AI 지침에 DDS 절 넣기 (프로젝트의 CLAUDE.md 또는 AGENTS.md)</span><button class="btn copy" type="button">복사</button></div><pre># DDS 적용
+이 프로젝트의 UI는 Dongwha Design System(DDS)을 따른다.
+UI 작업 전 DDS 규칙 문서 AGENTS.md를 읽고 적용한다: [AGENTS.md 위치]
+토큰: src/styles/dds/tokens.css (버전: src/styles/dds/DDS_VERSION)
+토큰 파일은 DDS에서 받은 버전 고정 복사본이다. 직접 수정하지 않는다.</pre></div>
+        </div>
+        <ul class="list">
+          <li>Tailwind를 쓰면 <code>tokens.tailwind.js</code>를 함께 받아 <code>presets</code>에 넣습니다.</li>
+          <li>다크 모드는 자동입니다 — OS 설정을 따르고, <code>&lt;html data-theme="dark"&gt;</code>로 강제할 수 있습니다.</li>
+          <li><strong>받은 <code>tokens.css</code>를 고치지 않습니다.</strong> 바꿔야 할 값은 별도 파일에서 덮어쓰고 그 사실을 적어 둡니다.</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <h3 class="h3">이미 화면이 있는 프로젝트 — 새 화면부터</h3>
+        <p>기존 화면을 한꺼번에 바꾸지 않습니다. ITSM이 이 방식으로 들였습니다.</p>
+        <div class="tw"><table>
+          <thead><tr><th>할 일</th><th>방법</th></tr></thead>
+          <tbody>
+            <tr><td>기존 스타일이 깨지지 않게 불러오기</td><td>가장 낮은 우선순위로 — <code>@layer dds;</code> 다음 <code>@import "./dds/tokens.css" layer(dds);</code></td></tr>
+            <tr><td>새로 만들거나 크게 고치는 화면</td><td>DDS 토큰 이름(<code>--color-bg-*</code> · <code>--space-*</code> …)을 씁니다</td></tr>
+            <tr><td>기존 색 이름</td><td>그대로 둡니다. 값이 DDS와 같은 것만 DDS 토큰을 가리키게 연결합니다</td></tr>
+            <tr><td>DDS에 없는 값</td><td>기존 것을 쓰고 <code>[미확인: 토큰 부재 — 용도]</code>로 표시해 스마트워크팀에 전달합니다</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="note"><svg class="ic"><use href="#i-info"/></svg><div>
+        <p><strong>v2.6.0이 최종입니다.</strong> 2.5.0 이하를 쓰고 있다면 파일만 바꾸지 말고 <a href="../MIGRATION.md">MIGRATION.md</a>의 "코드를 직접 고쳐야 하는 것"부터 확인하세요.</p>
+      </div></div>
     </section>
 
     <section id="s5">
@@ -343,12 +536,13 @@
           <tr><td>아이콘 목록 · 이모지 금지</td><td><a href="../components/icons.md">icons.md</a></td></tr>
           <tr><td>실제 화면 예시</td><td><a href="../index.html">컴포넌트 쇼케이스</a> · <a href="../examples/writing.html">문구 위반 ↔ 적용 비교</a></td></tr>
           <tr><td>알려진 문제 (다크 모드 Toast 등)</td><td><a href="../design.md">design.md 끝 "알려진 이슈"</a></td></tr>
-          <tr><td>DDS 사용법 전체 (개발자 포함)</td><td><a href="../START.md">START.md</a></td></tr>
+          <tr><td>이 페이지의 텍스트판 (AI 첨부용)</td><td><a href="../START.md">START.md</a></td></tr>
+          <tr><td>버전 올리기 · 토큰 쓰는 법 상세</td><td><a href="../MIGRATION.md">MIGRATION.md</a> · <a href="../dist/README.md">dist/README.md</a></td></tr>
         </tbody>
       </table></div>
     </section>
 
-    <footer class="end">최종 갱신: 2026-11-23 · DDS v2.6.0 · 2027년부터 유지 모드 — 문의는 <a href="../HANDOVER.md">HANDOVER.md</a>의 담당자</footer>
+    <footer class="end">최종 갱신: 2026-12-04 · DDS v2.6.0 · 2027년부터 유지 모드 — 문의는 스마트워크팀</footer>
   </main>
 </div>
 
@@ -357,9 +551,9 @@
   (function(){
     var root=document.documentElement, btn=document.getElementById('theme');
     function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;}
-    function paint(){var d=isDark();btn.setAttribute('aria-pressed',String(d));
+    function paint(){var d=isDark();
       document.getElementById('theme-ic').firstElementChild.setAttribute('href',d?'#i-sun':'#i-moon');
-      document.getElementById('theme-lbl').textContent=d?'라이트':'다크';}
+      document.getElementById('theme-lbl').textContent=d?'라이트 모드로 보기':'다크 모드로 보기';}
     btn.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');paint();});
     paint();
   })();

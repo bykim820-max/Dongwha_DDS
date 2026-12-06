@@ -3,6 +3,8 @@
 > **Dongwha Design System(DDS)** — 동화 사내 시스템 화면의 공통 규칙. 색 · 간격 · 글자에 붙인 이름(토큰), 화면 부품을 언제 어떻게 쓰는지, 화면 문구를 어떻게 쓰는지.
 > 최종 버전 **v2.6.0** · 2027년부터 유지 모드 (새 규칙을 추가하지 않는다) → 맡은 사람은 [HANDOVER.md](./HANDOVER.md)
 
+> **사람이 읽을 때는 [적용 가이드 페이지](./guides/index.html)가 더 쉽다** — 같은 내용을 하는 일별로 나누고 복사 버튼 · 점검표를 달았다. 이 문서는 텍스트판(AI 첨부용)이다.
+
 **하려는 일을 고르세요.**
 
 | 하려는 일 | 바로 가기 |
@@ -25,6 +27,8 @@
 | `design.md` — 어떤 제품을 위한 규칙인지 | 입력칸 · 폼이면 `components/input.md` |
 | `dist/tokens.css` — 실제 색 · 간격 값 | 문구가 있으면 `foundations/writing.md` |
 | | 표 · 목록이면 `components/table.md`, 팝업이면 `components/overlay.md` |
+
+> **claude.ai를 쓴다면** 위 파일을 **프로젝트**에 한 번 넣어 두면 대화마다 첨부하지 않아도 된다. 클릭 순서 · 프로젝트 지침 문구는 [가이드 페이지 0번](./guides/index.html#s0).
 
 ### ② 요청 문구 — 복사해서 `[ ]`만 채우기
 
@@ -128,7 +132,7 @@ CHANGELOG.md        ← 버전별 변경 + 유지 모드 정정 기록
 MIGRATION.md        ← 버전 올리기 · 버전별 대응표
 VERSION             ← 2.6.0
 index.html          ← 부품 쇼케이스
-guides/             ← 기획자 · 디자이너용 가이드 페이지 (index.html)
+guides/             ← 적용 가이드 페이지 (index.html) — 하는 일별 (AI · 화면 정의 · Figma · 코드)
 foundations/        ← 색 · 글자 · 간격 · 레이아웃 · 모션 · 문구 · 다국어 규칙 + 토큰 원본 JSON
 components/         ← 부품 14종 사양 · 사용 규칙
 dist/               ← 토큰 파일 (tokens.css · tokens.resolved.json · tokens.tailwind.js)
