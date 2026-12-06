@@ -210,7 +210,7 @@ module.exports = {
 | 본문 텍스트 | `Color/text/primary` |
 | 도움말·캡션 텍스트 | `Color/text/tertiary` |
 | 에러 메시지 텍스트 | `Color/text/danger` |
-| 인풋 포커스 보더 | `Color/border/info` |
+| 인풋 hover · 포커스 보더 | `Color/border/interactive/primary` (초록) → [input.md §5](../components/input.md) |
 | 비활성 버튼 | `Color/bg/disabled` + `Color/text/disabled` |
 | 정보 알림 아이콘 | `Color/icon/info` |
 | 경고 알림 아이콘 | `Color/icon/warning` |

@@ -23,10 +23,11 @@
 
 | 항상 | 만들 화면에 따라 추가 |
 |---|---|
-| `AGENTS.md` — AI가 지킬 규칙 | 버튼이 있으면 `components/button.md` |
-| `design.md` — 어떤 제품을 위한 규칙인지 | 입력칸 · 폼이면 `components/input.md` |
-| `dist/tokens.css` — 실제 색 · 간격 값 | 문구가 있으면 `foundations/writing.md` |
-| | 표 · 목록이면 `components/table.md`, 팝업이면 `components/overlay.md` |
+| `AGENTS.md` — AI가 지킬 규칙 | 입력칸 · 폼이면 `components/input.md` |
+| `design.md` — 어떤 제품을 위한 규칙인지 | 표 · 목록이면 `components/table.md` |
+| `dist/tokens.css` — 실제 색 · 간격 값 | 팝업이면 `components/overlay.md` |
+| `components/button.md` — 버튼 종류 · 배치 | |
+| `foundations/writing.md` — 문구 말투 · 오류 문구 | |
 
 > **claude.ai를 쓴다면** 위 파일을 **프로젝트**에 한 번 넣어 두면 대화마다 첨부하지 않아도 된다. 클릭 순서 · 프로젝트 지침 문구는 [가이드 페이지 0번](./guides/index.html#s0).
 

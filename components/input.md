@@ -123,8 +123,9 @@
 | 상태 | 보더 | 배경 | 비고 |
 |------|------|------|------|
 | `default` | `Color/border/secondary` | `Color/bg/primary` | — |
-| `hover` | `Color/border/primary` | `Color/bg/primary` | 마우스 오버 |
-| `focus` | `Color/border/info` 2px | `Color/bg/primary` | 키보드/클릭 |
+| `hover` | `Color/border/interactive/primary` (초록) | `Color/bg/primary` | 마우스 오버. Figma `State=hovered` |
+| `pressed` | `Color/border/interactive/primary-pressed` (진한 초록) | `Color/bg/primary` | 누르는 순간. Figma `State=pressed` |
+| `focus` | `Color/border/interactive/primary` (초록) 2px | `Color/bg/primary` | 키보드/클릭. Figma `State=Focused`. 다른 컴포넌트의 포커스 링(`Color/border/info` 파랑, [state.md §1](../foundations/state.md))과 다르다 — 입력칸은 테두리 자체가 포커스 표시. hover와는 두께(1px → 2px)로 구분. 흰 배경 대비 약 2.5:1로 3:1에 못 미친다 ([design.md 알려진 이슈](../design.md)) |
 | `error` | `Color/border/danger` | `Color/bg/primary` | helper에 에러 메시지 |
 | `success` | `Color/border/success` | `Color/bg/primary` | helper에 확인 메시지 |
 | `disabled` | `Color/border/disabled` | `Color/bg/disabled` | cursor: not-allowed |
@@ -140,10 +141,11 @@
   font: var(--body-md-font-weight) var(--body-md-font-size)/var(--body-md-line-height) var(--font-body);
   transition: border-color var(--motion-duration-quick) var(--motion-easing-standard);
 }
-.input:hover  { border-color: var(--color-border-primary); }
+.input:hover  { border-color: var(--color-border-interactive-primary); }
+.input:active { border-color: var(--color-border-interactive-primary-pressed); }
 .input:focus-visible {
-  border-color: var(--color-border-info);
-  outline: 2px solid var(--color-border-info);
+  border-color: var(--color-border-interactive-primary);
+  outline: 2px solid var(--color-border-interactive-primary);
   outline-offset: -2px;
 }
 .input[aria-invalid="true"] { border-color: var(--color-border-danger); }
@@ -211,7 +213,7 @@ type InputProps = {
 | 영역 | 토큰 |
 |------|------|
 | 배경 | `Color/bg/primary` (default) · `Color/bg/disabled` |
-| 보더 | `Color/border/{secondary|primary|info|danger|success}` |
+| 보더 | `Color/border/{secondary|danger|success}` · `Color/border/interactive/{primary|primary-pressed}` |
 | 라벨 색상 | `Color/text/primary` |
 | Placeholder 색상 | `Color/text/tertiary` |
 | Helper/Error 색상 | `Color/text/tertiary` · `Color/text/danger` |

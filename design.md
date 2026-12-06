@@ -245,7 +245,9 @@ DDS 산출물은 **절제되고 신뢰감 있는 톤**을 유지한다. 아래�
   - **Figma에 다크 모드가 없다.** 색 변수 컬렉션이 모두 모드 1개. 다크 값은 저장소 토큰(`DDS_tokens_dark.json`)에만 있다
   - **입력칸에 크기(sm · md · lg) 변형이 없다.** `Part/Text field placeholder`는 State만 있다 → [input.md §4](./components/input.md)의 크기 · `lg` 16px 규칙을 Figma에 반영할 자리가 없다
   - **같은 이름의 입력칸 컴포넌트가 두 벌.** 문서에 등록된 것은 key `a00a00a4…`(노드 `5128:832`). 다른 하나(`5125:468`, key `2470d429…`)는 trailing 아이콘 속성이 있는 별도 버전. 이름 없는 변형 `State8` · `State9`도 있다
-  - **입력칸 포커스 테두리가 초록.** 문서는 `Color/border/info`(파랑) — 선택 = 초록, 포커스 = 파랑 규칙과 어긋난다
+  - ~~입력칸 포커스 테두리가 초록, 문서는 파랑~~ → **2026-12-07 정정.** Figma 컴포넌트(두 벌 모두)를 읽어 문서를 맞춤 — hover · focus `Color/border/interactive/primary`(초록 `#14bc62`), pressed `-pressed` ([input.md §5](./components/input.md))
+  - **입력칸 초록 테두리 대비 부족.** `#14bc62`는 흰 배경 대비 약 2.5:1로 WCAG 3:1에 못 미친다. hover와 focus가 같은 색이라 두께(1px · 2px)로만 구분된다
+  - **입력칸 Default · Filled 테두리가 문서와 다르다.** Figma Default는 `Color/brand/secondary/300`(`#d4d4d4`, primitive 직접 연결), 문서는 `Color/border/secondary`(`#e5e5e5`). Figma `State=Filled`(`Color/border/interactive/secondary`)는 문서에 없다
   - **컴포넌트 다수가 색 변수에 연결되지 않았다.** 입력칸 8개 상태 중 상태색 · 비활성 변수를 쓰는 것은 `disabled` 1곳. 변수를 고쳐도 컴포넌트 색이 따라 바뀌지 않는 곳이 있다
 - **componentKey 오류 · 이름 불일치 (2026-12-02, Figma 정리본 작성 중 확인)** — 유지 모드라 기록만 한다. 재개 시 처리
   - **Table의 componentKey(`efc4dd8d…`)가 Table이 아니다.** Icons 페이지의 24px `table` 아이콘 키다 → [README.md](./components/README.md) 인덱스 · [table.md §1](./components/table.md). Figma에 Table 컴포넌트는 없다

@@ -13,7 +13,7 @@
 | `default` | 기본 | 기본 토큰 |
 | `hover` | 마우스 오버 | 배경/보더 한 단계 변화 |
 | `pressed` / `active` | 클릭 중 | 배경 두 단계 어둡게 + `scale(0.97)` |
-| `focus-visible` | 키보드 탭 | 2px outline (`Color/border/info`) + 2px offset |
+| `focus-visible` | 키보드 탭 | 2px outline (`Color/border/info`) + 2px offset. 텍스트 입력칸은 예외 → [input.md §5](../components/input.md) |
 | `disabled` | `disabled` 속성 | 회색 배경 + 회색 텍스트 + `cursor: not-allowed` |
 | `error` | 검증 실패 | 빨간 보더·텍스트 |
 | `success` | 검증 성공 | 녹색 보더·아이콘 |
