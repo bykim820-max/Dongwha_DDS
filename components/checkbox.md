@@ -10,7 +10,11 @@
 
 | 이름 | 타입 | componentKey |
 |------|------|--------------|
-| `check-square` | component | `f9cc1062fadf00fbc6467d6824b90d516efbb4f5` |
+| `check` | component_set | `449ebe5c0ccd8e11d38ef5d76e27498b98cd7426` |
+
+> 2026-12-07 정정 — 이전에 적힌 `check-square`(`f9cc1062…`)는 Icons 페이지의 아이콘이다. 체크박스 컴포넌트는 `check` 세트(Property: Checked · Partial · Unchecked × State)다.
+>
+> 2026-12-08 정정 — unchecked 테두리를 `Color/border/secondary`(`#e5e5e5`, 흰 배경 대비 1.26:1)에서 Figma와 같은 `Color/border/interactive/secondary`(`#a3a3a3`, 2.52:1)로 올렸다. 입력칸(2026-12-07)과 같은 기준이다. 다만 여전히 WCAG 1.4.11(3:1) 미달 → [design.md 알려진 이슈](../design.md)
 
 > 그룹 사용 시 [Option Group](./option-group.md) 참고.
 
@@ -52,7 +56,7 @@
 
 | 상태 | Box 배경 | Box 보더 | 아이콘 |
 |------|----------|----------|--------|
-| unchecked | `Color/bg/primary` | `Color/border/secondary` | 없음 |
+| unchecked | `Color/bg/primary` | `Color/border/interactive/secondary` (`#a3a3a3`) | 없음 |
 | unchecked hover | `Color/bg/primary` | `Color/border/primary` | 없음 |
 | checked | `Color/bg/interactive/primary` (green 500 = `#14bc62`) | none | white |
 | indeterminate | `Color/bg/interactive/primary` (green 500 = `#14bc62`) | none | white (가로선) |
@@ -63,8 +67,8 @@
 ```css
 .checkbox {
   width: 20px; height: 20px;
-  border: 1.5px solid var(--color-border-secondary);
-  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border-interactive-secondary);
+  border-radius: var(--radius-md);
   background: var(--color-bg-primary);
   display: inline-grid; place-items: center;
   transition:
@@ -111,9 +115,9 @@ type CheckboxProps = {
 |------|------|
 | Box 배경 (unchecked) | `Color/bg/primary` |
 | Box 배경 (checked) | `Color/bg/interactive/primary` (green 500) |
-| Box 보더 | `Color/border/{secondary|primary|danger|disabled}` |
+| Box 보더 | `Color/border/interactive/secondary` (unchecked) · `Color/border/{primary|danger|disabled}` |
 | 아이콘 | white |
-| Radius | `border/radius/sm` |
+| Radius | `border/radius/md` — Figma `check` 실측 |
 | 라벨 색상 | `Color/text/primary` |
 | 라벨 ↔ Box 갭 | `spacing/8` |
 | 모션 | `duration/quick` + `easing/standard` |

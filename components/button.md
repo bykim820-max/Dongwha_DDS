@@ -110,10 +110,12 @@
 
 | 사이즈 | 높이 | 패딩 좌우 | Text Style | 아이콘 크기 | Figma |
 |--------|------|-----------|------------|-------------|-------|
-| `xs` | 24px | `spacing/8` | `body/sm/medium` | 12 | `btn_s_default` |
+| `xs` | 24px | `spacing/8` | `body/sm/medium` | 12 | ⚠️ `btn_s_default` (36px) |
 | `sm` | 32px | `spacing/12` | `body/sm/medium` | 16 | `button` (Small) |
 | `md` | 40px | `spacing/16` | `body/md/medium` | 16 | `button` (Medium, default) |
-| `lg` | 48px | `spacing/16` | `body/md/medium` | 20 | `button_48px` |
+| `lg` | 48px | `spacing/16` | `body/md/medium` | 20 | ⚠️ `button_48px` (50px) |
+
+> **⚠️ 2026-12-08 — Figma 높이가 문서와 다르다.** `btn_s_default`는 실측 **36px**이라 `xs`(24px)에 대응하지 않는다. **24px짜리 Figma 컴포넌트는 없다.** `button_48px`은 이름과 달리 실측 **50px**이다(Figma 쪽 오차로 보인다). 유지 모드라 문서 값(24 · 48)을 기준으로 두고 기록만 한다 → [design.md 알려진 이슈](../design.md)
 
 ### 4.1 기본값과 사용처
 
@@ -137,11 +139,13 @@
 
 ```css
 .btn {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);   /* md · lg (40 · 48px) */
   transition:
     transform var(--motion-duration-instant) var(--motion-easing-standard),
     background-color var(--motion-duration-instant) var(--motion-easing-standard);
 }
+.btn[data-size="xs"],
+.btn[data-size="sm"] { border-radius: var(--radius-md); }   /* 32px 이하 */
 
 .btn[data-variant="primary"] {
   background: var(--color-bg-interactive-primary); /* green 500 #14bc62 */
@@ -226,7 +230,7 @@ type ButtonProps = {
 | 배경 | `Color/bg/interactive/primary` · `Color/bg/interactive/secondary` · `Color/bg/danger` · `Color/bg/disabled` — ⚠️ `Color/bg/primary`·`bg/secondary`는 **면** 토큰, 버튼에 쓰지 않는다 ([colors.md §5](../foundations/colors.md)) |
 | 라벨 색상 | `Color/text/*` |
 | 보더 (outline 변형) | `Color/border/primary` |
-| Radius | `border/radius/md` |
+| Radius | `border/radius/lg` (md · lg) · `border/radius/md` (xs · sm, 32px 이하) — Figma 실측 ([radius.md §1](../foundations/radius.md)) |
 | 좌우 패딩 | `spacing/8` ~ `spacing/16` |
 | 아이콘 ↔ 라벨 갭 | `spacing/4` ~ `spacing/8` |
 | 모션 | press `scale(0.97)`, `duration/instant` |
@@ -244,7 +248,7 @@ type ButtonProps = {
 | md | 40 × 40 | 20 |
 | lg | 48 × 48 | 24 |
 
-- 정사각형, `border/radius/md` 또는 `rounded`(원형 버튼)
+- 정사각형, `border/radius/lg`(md · lg) · `border/radius/md`(sm 32px) 또는 `rounded`(원형 버튼)
 - **`aria-label` 필수**
 
 ```tsx

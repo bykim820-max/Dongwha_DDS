@@ -244,11 +244,22 @@ DDS 산출물은 **절제되고 신뢰감 있는 톤**을 유지한다. 아래�
 - **Figma ↔ 문서 불일치 (2026-11-23 점검)** — 유지 모드라 기록만 한다. 재개 시 처리
   - **Figma에 다크 모드가 없다.** 색 변수 컬렉션이 모두 모드 1개. 다크 값은 저장소 토큰(`DDS_tokens_dark.json`)에만 있다
   - **입력칸에 크기(sm · md · lg) 변형이 없다.** `Part/Text field placeholder`는 State만 있다 → [input.md §4](./components/input.md)의 크기 · `lg` 16px 규칙을 Figma에 반영할 자리가 없다
-  - **같은 이름의 입력칸 컴포넌트가 두 벌.** 문서에 등록된 것은 key `a00a00a4…`(노드 `5128:832`). 다른 하나(`5125:468`, key `2470d429…`)는 trailing 아이콘 속성이 있는 별도 버전. 이름 없는 변형 `State8` · `State9`도 있다
+  - **같은 이름 `Part/Text field placeholder`가 두 벌 — 입력칸과 드롭다운.** 2026-12-07 확인: `5125:468`(key `2470d429…`)은 "Text field" 영역의 입력칸, `5128:832`(key `a00a00a4…`)는 "Select" 영역의 드롭다운(화살표)이다. 문서 등록 키를 입력칸으로 정정. 드롭다운은 이름을 바꿔야 구분된다. 이름 없는 변형 `State8` · `State9`도 있다
   - ~~입력칸 포커스 테두리가 초록, 문서는 파랑~~ → **2026-12-07 정정.** Figma 컴포넌트(두 벌 모두)를 읽어 문서를 맞춤 — hover · focus `Color/border/interactive/primary`(초록 `#14bc62`), pressed `-pressed` ([input.md §5](./components/input.md))
   - **입력칸 초록 테두리 대비 부족.** `#14bc62`는 흰 배경 대비 약 2.5:1로 WCAG 3:1에 못 미친다. hover와 focus가 같은 색이라 두께(1px · 2px)로만 구분된다
-  - **입력칸 Default · Filled 테두리가 문서와 다르다.** Figma Default는 `Color/brand/secondary/300`(`#d4d4d4`, primitive 직접 연결), 문서는 `Color/border/secondary`(`#e5e5e5`). Figma `State=Filled`(`Color/border/interactive/secondary`)는 문서에 없다
+  - **입력칸 Default 테두리용 semantic 토큰이 없다 (2026-12-07).** 문서를 Figma Default와 같은 `Color/brand/secondary/300`(`#d4d4d4`)로 맞췄다 — 이전 `Color/border/secondary`(`#e5e5e5`)는 흰 배경 대비 1.27:1로 잘 안 보였다. 다만 primitive 직접 사용이다(Figma도 같다). `#d4d4d4`도 대비 약 1.5:1이라 더 잘 보여야 하면 `Color/border/interactive/secondary`(`#a3a3a3`, 약 2.5:1)가 후보. 재개 시 `border/input` 같은 semantic 토큰 후보. Figma `State=Filled`(`Color/border/interactive/secondary`)는 문서에 없다
+  - **경계선 토큰 전체가 WCAG 1.4.11(3:1)에 못 미친다 (2026-12-08 계산).** 흰 배경 대비 — `Color/border/secondary` `#e5e5e5` **1.26:1** · `Color/brand/secondary/300` `#d4d4d4` **1.48:1** · `Color/border/interactive/secondary` `#a3a3a3` **2.52:1** · `Color/border/primary` `#00ad50` **2.96:1** · `Color/border/interactive/primary` `#14bc62` **2.50:1**. **3:1을 넘는 경계선 색이 팔레트에 없다** — 뉴트럴은 `#949494`(3.03:1)까지 내려가야 한다. 입력칸(12-07) · 체크박스 · 스위치(12-08)를 각각 한 단계 진하게 올렸지만 **셋 다 여전히 미달**이다. 유지 모드라 토큰을 추가하지 않는다. 재개 시 `border/strong` 계열 신설 검토
   - **컴포넌트 다수가 색 변수에 연결되지 않았다.** 입력칸 8개 상태 중 상태색 · 비활성 변수를 쓰는 것은 `disabled` 1곳. 변수를 고쳐도 컴포넌트 색이 따라 바뀌지 않는 곳이 있다
+- **Figma 컴포넌트 ↔ 문서 차이 (2026-12-07, 컴포넌트 변수 전수 대조)** — 둥글기 · 키 2건은 정정, 나머지는 기록만 한다. 재개 시 처리
+  - ~~Button · Input 둥글기 4px, Checkbox 2px~~ → **정정.** Figma 실측대로 36px 이상 Button · Input · Icon Button은 `border/radius/lg`(8), 32px 이하와 Checkbox는 `md`(4) ([radius.md §1](./foundations/radius.md))
+  - ~~체크박스 키가 아이콘(`check-square`)~~ → **정정.** `check` 세트(`449ebe5c…`) ([checkbox.md §1](./components/checkbox.md))
+  - **버튼 글자 굵기 · 여백.** Figma `button`은 `body/md/regular`(400) · 좌우 `spacing/12`, 문서는 `body/md/medium`(500) · md · lg 좌우 `spacing/16` ([button.md §4](./components/button.md))
+  - **외곽선 · 보조 버튼 글자색.** `[2026-12-08 정정]` 이전 기록은 문서 outline을 중립 테두리처럼 읽히게 적었으나, `Color/border/primary`는 **`#00ad50` 초록**이다. 테두리는 Figma(`interactive/primary` `#14bc62`)와 같은 방향이고 **색상값만 다르다**(`#00ad50` vs `#14bc62` — 초록이 두 가지인 것 자체가 검토 대상). 실제 차이는 **글자색 하나** — Figma outlined는 초록 글자, 문서는 `Color/text/primary`(검정). Figma Secondary 글자는 `text/interactive/secondary`(`#737373`), 문서는 `Color/text/primary`
+  - **버튼 높이.** Figma `btn_s_default` 36px · `button_48px` 50px, 문서 xs 24px · lg 48px
+  - **체크박스.** Figma는 16px 한 크기 · 테두리 `border/interactive/secondary`(`#a3a3a3`) · hover 테두리 회색(`-hover` `#737373`). 문서는 기본 20px · 테두리 `Color/border/secondary`(`#e5e5e5`) · hover `Color/border/primary`(초록) ([checkbox.md §5](./components/checkbox.md))
+  - **스위치.** Figma 트랙 36×20 · 꺼짐 트랙 `#d4d4d4`(primitive 직접 연결), 문서 sm 32×20 · md 44×24 · 꺼짐 `Color/bg/secondary`(`#fafafa`) ([switch.md §4 · §5](./components/switch.md))
+  - **툴팁 문서가 토큰을 쓰지 않는다.** `[2026-12-08 정정]` Light(300)는 Figma만의 문제가 아니다 — [tooltip.md §6](./components/tooltip.md)도 Light(300)로 적혀 있어 **둘이 일치한다**(Figma는 구 스타일 `Body2_14_regular`). 더 큰 문제는 §5 · §6이 `#FFFFFF` · `#E5E5E5` · `rgba(0,0,0,0.85)` · `4px` · **`10px` 여백**(8pt 그리드 위반)으로 **토큰이 아니라 값을 직접 적은 것**이다 — [AGENTS.md 절대 규칙 1](./AGENTS.md) 위반인데 `check_hardcoding.py`가 `*.html`만 검사해 CI에 걸리지 않는다. 재개 시 tooltip.md 전면 토큰화
+  - **Figma에는 있고 문서는 "컴포넌트 부재"** — `Radio`(`305ac6da…`) · Select(드롭다운, `a00a00a4…`) · `Option`(`81efaaae…`) · `Part/Help message` · `Part/Text area field`
 - **componentKey 오류 · 이름 불일치 (2026-12-02, Figma 정리본 작성 중 확인)** — 유지 모드라 기록만 한다. 재개 시 처리
   - **Table의 componentKey(`efc4dd8d…`)가 Table이 아니다.** Icons 페이지의 24px `table` 아이콘 키다 → [README.md](./components/README.md) 인덱스 · [table.md §1](./components/table.md). Figma에 Table 컴포넌트는 없다
   - **Page Header의 componentKey(`c7f1e925…`)가 제품용 헤더가 아니다.** `🖍️ Style Guide` 페이지의 문서 꾸밈용 헤더(Subtitle / Title)다 → [README.md](./components/README.md) 인덱스 · [page-header.md §1](./components/page-header.md). 제품용 Page Header 컴포넌트는 없다

@@ -108,7 +108,7 @@ v2.6.0까지 DDS를 가져간 프로젝트는 GitHub 주소에 기대고 있다.
 | ~~`font_family` · `font_family_typeface` 토큰 값이 `"String value"`~~ | **2026-11-23 완료** — Figma · 토큰 JSON 모두 `Pretendard` | [design.md](./design.md) 알려진 이슈 |
 | Select · Textarea · Date Picker 문서 없음 | 네이티브 요소 + Input 스타일로 대체 안내 중. **Textarea는 Figma에 있다** (`Part/Text area field`) | [input.md §0](./components/input.md) |
 | Figma에 다크 모드 없음 | 색 변수 모드 1개. 다크 값은 토큰 파일에만 있다 | [design.md](./design.md) 알려진 이슈 |
-| Figma 입력칸에 크기(sm · md · lg) 없음 · 같은 이름 컴포넌트 두 벌 · 이름 없는 상태 `State8` · `State9` | 문서 등록 컴포넌트는 노드 `5128:832` | [design.md](./design.md) 알려진 이슈 |
+| Figma 입력칸에 크기(sm · md · lg) 없음 · 같은 이름 컴포넌트 두 벌 · 이름 없는 상태 `State8` · `State9` | 입력칸은 노드 `5125:468`(key `2470d429…`). `5128:832`는 드롭다운 | [design.md](./design.md) 알려진 이슈 |
 | Figma 입력칸 포커스 테두리가 초록 (문서는 파랑) | 기록만 함 | [input.md §5](./components/input.md) |
 | Figma 컴포넌트 다수가 색 변수 미연결 | 변수를 고쳐도 컴포넌트가 따라 바뀌지 않는 곳이 있다 | [design.md](./design.md) 알려진 이슈 |
 | 다크 모드 기본 Toast 글자가 안 보임 (`bg/inverse-bold` 위 `#fff`) | 다크 지원 화면은 subtle 면 + intent 글자색 Toast로 안내. 반전 글자 토큰 필요 | [design.md](./design.md) 알려진 이슈 · [feedback.md §2](./components/feedback.md) |

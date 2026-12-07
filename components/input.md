@@ -44,7 +44,9 @@
 
 | 이름 | 타입 | componentKey |
 |------|------|--------------|
-| `Part/Text field placeholder` | component_set | `a00a00a43688a2051c685eeb8bc2a9014d6f34d9` |
+| `Part/Text field placeholder` | component_set | `2470d429efb508ff1f0fcbf83054e0b33bffdfe7` |
+
+> 2026-12-07 정정 — 이전에 적힌 `a00a00a4…`(노드 `5128:832`)는 Figma "Select" 영역의 **드롭다운**(오른쪽 화살표)이다. 이름이 같아 섞였다. 텍스트 입력칸은 위 키(노드 `5125:468`)다.
 
 ---
 
@@ -122,21 +124,21 @@
 
 | 상태 | 보더 | 배경 | 비고 |
 |------|------|------|------|
-| `default` | `Color/border/secondary` | `Color/bg/primary` | — |
+| `default` | `Color/brand/secondary/300` (`#d4d4d4`, CSS `--p-brand-secondary-neutral-300`) `[미확인: 토큰 부재 — 입력칸 기본 테두리용 semantic 토큰]` | `Color/bg/primary` | Figma `State=Default`와 같다. `Color/border/secondary`(`#e5e5e5`)보다 한 단계 진해서 칸 경계가 보인다 |
 | `hover` | `Color/border/interactive/primary` (초록) | `Color/bg/primary` | 마우스 오버. Figma `State=hovered` |
 | `pressed` | `Color/border/interactive/primary-pressed` (진한 초록) | `Color/bg/primary` | 누르는 순간. Figma `State=pressed` |
 | `focus` | `Color/border/interactive/primary` (초록) 2px | `Color/bg/primary` | 키보드/클릭. Figma `State=Focused`. 다른 컴포넌트의 포커스 링(`Color/border/info` 파랑, [state.md §1](../foundations/state.md))과 다르다 — 입력칸은 테두리 자체가 포커스 표시. hover와는 두께(1px → 2px)로 구분. 흰 배경 대비 약 2.5:1로 3:1에 못 미친다 ([design.md 알려진 이슈](../design.md)) |
 | `error` | `Color/border/danger` | `Color/bg/primary` | helper에 에러 메시지 |
 | `success` | `Color/border/success` | `Color/bg/primary` | helper에 확인 메시지 |
 | `disabled` | `Color/border/disabled` | `Color/bg/disabled` | cursor: not-allowed |
-| `read-only` | `Color/border/secondary` | `Color/bg/secondary` | 보더 유지, 배경만 회색 |
+| `read-only` | `Color/brand/secondary/300` (default와 같음) | `Color/bg/secondary` | 보더 유지, 배경만 회색 |
 
 ```css
 .input {
   height: 40px;
   padding: 0 var(--space-12);
-  border: 1px solid var(--color-border-secondary);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--p-brand-secondary-neutral-300); /* [미확인: 토큰 부재] Figma Default와 같은 primitive */
+  border-radius: var(--radius-lg);
   background: var(--color-bg-primary);
   font: var(--body-md-font-weight) var(--body-md-font-size)/var(--body-md-line-height) var(--font-body);
   transition: border-color var(--motion-duration-quick) var(--motion-easing-standard);
@@ -213,11 +215,11 @@ type InputProps = {
 | 영역 | 토큰 |
 |------|------|
 | 배경 | `Color/bg/primary` (default) · `Color/bg/disabled` |
-| 보더 | `Color/border/{secondary|danger|success}` · `Color/border/interactive/{primary|primary-pressed}` |
+| 보더 | `Color/brand/secondary/300` (default) · `Color/border/interactive/{primary|primary-pressed}` · `Color/border/{danger|success}` |
 | 라벨 색상 | `Color/text/primary` |
 | Placeholder 색상 | `Color/text/tertiary` |
 | Helper/Error 색상 | `Color/text/tertiary` · `Color/text/danger` |
-| Radius | `border/radius/md` |
+| Radius | `border/radius/lg` (32px `sm`은 `border/radius/md`) — Figma 실측 ([radius.md §1](../foundations/radius.md)) |
 | 좌우 패딩 | `spacing/8` ~ `spacing/16` |
 | 아이콘 ↔ 텍스트 갭 | `spacing/8` |
 | 라벨 ↔ 인풋 갭 | `spacing/4` ~ `spacing/8` |

@@ -11,12 +11,14 @@
 
 | 토큰 | px (SSOT 실측) | 사용처 |
 |------|---------------|--------|
-| `border/radius/sm` | 2 | Tag, Chip, 작은 인풋, Checkbox |
-| `border/radius/md` | 4 | Button, Card, Tooltip, Input |
-| `border/radius/lg` | 8 | Modal, Section |
+| `border/radius/sm` | 2 | Tag, Chip |
+| `border/radius/md` | 4 | **32px 이하** Button · Input · Icon Button, Checkbox, Card, Tooltip |
+| `border/radius/lg` | 8 | **36px 이상** Button · Input · Select · Textarea · Icon Button (기본 40px 포함), Modal, Section |
 | `border/radius/xl` | 12 | 큰 카드, Hero |
 | `border/radius/2xl` | 16 | Container |
 | `border/radius/rounded` | 999999 | Pill, Avatar, Switch |
+
+> **2026-12-07 정정 — Figma 컴포넌트 실측.** Figma `button`(Medium) · `button_48px` · `icon button` · `Part/Text field placeholder` · `Part/Text area field`는 `border/radius/lg`(8), `button`(Small 32px) · `check`는 `border/radius/md`(4)에 연결돼 있다. 이전 문서는 Button · Input을 `md`, Checkbox를 `sm`으로 적었다.
 
 > ⚠️ **v2.0 정정**: 이전 문서는 `sm=4 / md=8 / lg=12 / xl=16 / 2xl=24 / rounded=9999`로
 > 적혀 있었으나 이는 일반 컨벤션 추정치였다. 실제 Figma 변수( `DDS_tokens_w3c.json`)는
@@ -51,8 +53,9 @@ radius와 함께 자주 쓰이는 보더 두께 토큰. 동일하게 SSOT 실측
   --border-width-lg: 4px;
 }
 
-.button { border-radius: var(--radius-md); }   /* 4px */
-.input  { border-radius: var(--radius-md); }   /* 4px */
+.button { border-radius: var(--radius-lg); }   /* 8px — 36px 이상 */
+.button--sm { border-radius: var(--radius-md); } /* 4px — 32px 이하 */
+.input  { border-radius: var(--radius-lg); }   /* 8px */
 .tag    { border-radius: var(--radius-sm); }   /* 2px */
 .modal  { border-radius: var(--radius-lg); }   /* 8px */
 .avatar { border-radius: var(--radius-rounded); }

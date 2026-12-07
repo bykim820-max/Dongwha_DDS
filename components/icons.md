@@ -29,7 +29,7 @@
 | `user` | `4203c055d4acfd5c84bd2fde6ce625e23e16dc8a` | 사용자, 프로필 |
 | `bell_on` | `12399fd9d6af63bf410306bedebbc9fb3c9880f6` | 알림 |
 | `more-horizontal` | `5b7ad793f26e79fe7e349c005a12d3b7b74a3ff7` | 더보기 메뉴 (가로 점 3개) |
-| `check-square` | `f9cc1062fadf00fbc6467d6824b90d516efbb4f5` | 체크박스용 |
+| `check-square` | `f9cc1062fadf00fbc6467d6824b90d516efbb4f5` | 체크 표시 아이콘 (체크박스 컴포넌트는 `check` 세트 → [checkbox.md](./checkbox.md)) |
 | `message-square` | `ffb772730a30ef84dfdd0df9afd965e5b0329818` | 메시지, 댓글 |
 | `Icon placeholder` | `8868c045bed192a967b70eacec637ec8ea259a35` | 자리 표시자 (Variant Set) |
 

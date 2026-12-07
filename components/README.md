@@ -50,9 +50,9 @@
 | `btn_s_default` | set | `ba398865e4078f4f04c3d7624deed7dceb2853e7` | [button.md](./button.md) |
 | `icon button` | set | `c7a26ef430b0d19af0996b7bf101a5b821ed2ebb` | [button.md#8-icon-button](./button.md) |
 | `Button Stack` | set | `f0f26be2292c003aef2d3858a771dec0a17eb78f` | [button.md#9-button-stack](./button.md) |
-| `Part/Text field placeholder` | set | `a00a00a43688a2051c685eeb8bc2a9014d6f34d9` | [input.md](./input.md) |
+| `Part/Text field placeholder` | set | `2470d429efb508ff1f0fcbf83054e0b33bffdfe7` | [input.md](./input.md) |
 | `switch` | set | `0d88397b7d6470701103457e4127e40413ceaa17` | [switch.md](./switch.md) |
-| `check-square` | comp | `f9cc1062fadf00fbc6467d6824b90d516efbb4f5` | [checkbox.md](./checkbox.md) |
+| `check` | set | `449ebe5c0ccd8e11d38ef5d76e27498b98cd7426` | [checkbox.md](./checkbox.md) |
 | `Option group` | set | `ce095fbc9fd90fc9e5154180ba9571c6543b2d57` | [option-group.md](./option-group.md) |
 | `Tooltip` | set | `1bea0b81c8247700e26edab9ce5b4242f91b4c01` | [tooltip.md](./tooltip.md) |
 | `table` | comp | `efc4dd8d21885f5d81274546d6ee2679c4ab70e9` | [table.md](./table.md) |

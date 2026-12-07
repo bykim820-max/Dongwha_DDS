@@ -49,7 +49,7 @@
 
 | 상태 | Track | Thumb |
 |------|-------|-------|
-| OFF (default) | `Color/bg/secondary` | white |
+| OFF (default) | `Color/brand/secondary/300` (`#d4d4d4`, CSS `--p-brand-secondary-neutral-300`) `[미확인: 토큰 부재 — 스위치 OFF 트랙용 semantic 토큰]` | white |
 | OFF hover | bg 한 단계 어둡게 | — |
 | OFF focus-visible | `Color/border/info` outline | — |
 | ON (checked) | `Color/bg/interactive/primary` (green 500 = `#14bc62`) | white |
@@ -60,7 +60,7 @@
 .switch-track {
   width: 44px; height: 24px;
   border-radius: var(--radius-rounded);
-  background: var(--color-bg-secondary);
+  background: var(--p-brand-secondary-neutral-300); /* [미확인: 토큰 부재] Figma와 같은 primitive */
   transition: background-color var(--motion-duration-quick) var(--motion-easing-standard);
   position: relative;
 }
@@ -100,7 +100,7 @@ type SwitchProps = {
 
 | 영역 | 토큰 |
 |------|------|
-| Track OFF | `Color/bg/secondary` |
+| Track OFF | `Color/brand/secondary/300` (`#d4d4d4`) `[미확인: 토큰 부재]` |
 | Track ON | `Color/bg/interactive/primary` (green 500) |
 | Track disabled | `Color/bg/disabled` |
 | Thumb | `Brand/Secondary/neutral/white` |
