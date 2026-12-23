@@ -92,7 +92,7 @@ echo "2.6.0" > src/styles/dds/DDS_VERSION       # 어떤 버전인지 꼭 적어
 .btn-primary {
   background: var(--color-bg-interactive-primary);   /* 색은 이름으로 */
   padding: var(--space-8) var(--space-16);           /* 간격도 이름으로 */
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 ```
 

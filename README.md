@@ -4,7 +4,7 @@
 
 ![status](https://img.shields.io/badge/status-active-22c55e) ![version](https://img.shields.io/github/v/tag/bykim820-max/Dongwha_DDS?filter=v*&label=version&color=2563eb) ![mode](https://img.shields.io/badge/mode-light%20%2B%20dark-6366f1) ![font](https://img.shields.io/badge/font-Pretendard-111827)
 
-> **2027년부터 유지 모드 · 정본은 동화Lab** `[미정: 주소]` — v2.6.0이 최종 버전이다. 이 GitHub 저장소는 이미 DDS를 가져간 프로젝트가 깨지지 않도록 **보관용으로 남겨 둔 것**이다. 맡은 사람은 [HANDOVER.md](./HANDOVER.md)부터 읽는다.
+> **2027년부터 유지 모드 · 정본은 동화Lab** — v2.6.0이 최종 버전이다. 이 GitHub 저장소는 이미 DDS를 가져간 프로젝트가 깨지지 않도록 **보관용으로 남겨 둔 것**이다. 맡은 사람은 [HANDOVER.md](./HANDOVER.md)부터 읽는다.
 
 ---
 
@@ -184,4 +184,4 @@ Foundation       ▸ Icon System
 
 ---
 
-*동화 스마트워크팀 김부영 · 2026*
+*동화 스마트워크팀 · 2026*
