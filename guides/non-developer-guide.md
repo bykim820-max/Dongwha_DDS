@@ -7,7 +7,7 @@
 
 | 어디서 | 방법 |
 |---|---|
-| **동화Lab** (정본) | DDS 페이지의 `guides/index.html`을 연다. 토큰 CSS가 파일 안에 들어 있어 혼자 열린다 |
+| **동화Lab** (정본) | DDS 페이지의 `dds-guide.html`을 연다. 토큰 CSS가 파일 안에 들어 있어 혼자 열린다 |
 | **GitHub 보관 저장소** | GitHub에서는 코드로 보인다. 저장소를 받아 `guides/index.html`을 더블클릭한다 — 이때는 `dist/tokens.css`를 같이 읽으므로 폴더 구조 그대로 연다 |
 
 ## 담긴 내용

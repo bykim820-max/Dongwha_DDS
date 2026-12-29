@@ -3,7 +3,7 @@
 > **Dongwha Design System(DDS)** — 동화 사내 시스템 화면의 공통 규칙. 색 · 간격 · 글자에 붙인 이름(토큰), 화면 부품을 언제 어떻게 쓰는지, 화면 문구를 어떻게 쓰는지.
 > 최종 버전 **v2.6.0** · 2027년부터 유지 모드 (새 규칙을 추가하지 않는다) → 맡은 사람은 [HANDOVER.md](./HANDOVER.md)
 
-> **사람이 읽을 때는 [적용 가이드 페이지](./guides/index.html)가 더 쉽다** — 같은 내용을 하는 일별로 나누고 복사 버튼 · 점검표를 달았다. 이 문서는 텍스트판(AI 첨부용)이다.
+> **사람이 읽을 때는 [적용 가이드 페이지](./guides/index.html)가 더 쉽다** — 같은 내용을 하는 일별로 나누고 복사 버튼 · 점검표를 달았다. 이 문서는 텍스트판이다. AI에는 `dds-for-claude.md`를 넣는다.
 
 **하려는 일을 고르세요.**
 
@@ -21,20 +21,14 @@
 
 ### ① 첨부할 파일
 
-| 항상 | 만들 화면에 따라 추가 |
-|---|---|
-| `AGENTS.md` — AI가 지킬 규칙 | 입력칸 · 폼이면 `components/input.md` |
-| `design.md` — 어떤 제품을 위한 규칙인지 | 표 · 목록이면 `components/table.md` |
-| `dist/tokens.css` — 실제 색 · 간격 값 | 팝업이면 `components/overlay.md` |
-| `components/button.md` — 버튼 종류 · 배치 | |
-| `foundations/writing.md` — 문구 말투 · 오류 문구 | |
+동화Lab의 **`dds-for-claude.md` 1개**. AI에게 필요한 문서 9개(`AGENTS.md` · `design.md` · `dist/tokens.css` · `button.md` · `input.md` · `table.md` · `overlay.md` · `feedback.md` · `writing.md`)를 한 파일로 합쳤다.
 
-> **claude.ai를 쓴다면** 위 파일을 **프로젝트**에 한 번 넣어 두면 대화마다 첨부하지 않아도 된다. 클릭 순서 · 프로젝트 지침 문구는 [가이드 페이지 0번](./guides/index.html#s0).
+> **claude.ai를 쓴다면** 이 파일을 **프로젝트**에 한 번 넣어 두면 대화마다 첨부하지 않아도 된다. 클릭 순서 · 프로젝트 지침 문구는 [가이드 페이지 0번](./guides/index.html#s0).
 
 ### ② 요청 문구 — 복사해서 `[ ]`만 채우기
 
 ```
-첨부한 DDS 문서(AGENTS.md)를 먼저 읽고, 그 규칙대로 아래 화면을 만들어줘.
+첨부한 DDS 문서(dds-for-claude.md)를 먼저 읽고, 그 규칙대로 아래 화면을 만들어줘.
 
 ■ 화면: [거래처 등록]
 ■ 유형: [목록 / 상세 / 등록·수정 폼 / 대시보드]
@@ -68,7 +62,7 @@
 
 ### ① 파일 받기
 
-동화Lab의 `dist/` 폴더에서 받는다.
+동화Lab **적용 가이드의 "코드에 넣기"**에서 `tokens.css` · `tokens.tailwind.js`를 받는다. (동화Lab은 폴더 안의 파일을 내려받을 수 없다 — `docs/`는 읽는 용도다)
 
 | 파일 | 필요한 경우 |
 |---|---|
@@ -117,11 +111,23 @@ module.exports = { presets: [require('./src/styles/dds/tokens.tailwind.js')] }
 | 버튼 · 오류 · 안내 문구 쓰기 | 가이드 페이지 2번 "문구" · 자세한 규칙은 [foundations/writing.md](./foundations/writing.md) |
 | 넘기기 전 점검 | 가이드 페이지 4번 — 5분 체크리스트 |
 | Figma에서 그리기 | 라이브러리 `2026_DDS_v2_배포용` — 색 변수는 2026-11 정정본. Tabs · Segmented · Breadcrumb는 라이브러리에 없으니 문서 사양대로 그린다 |
-| 실제 화면 예시 보기 | [index.html](./index.html) — 부품 쇼케이스 (라이트 · 다크), `examples/` — 예시 화면 6개 |
+| 실제 화면 예시 보기 | [index.html](./index.html) — 부품 쇼케이스 (라이트 · 다크), `examples/` — 예시 화면 8개 |
 
 ---
 
 ## 묶음 구성
+
+`python3 scripts/build_lab_package.py`가 저장소의 `dongwhalab/`에 만든다. 그 안의 것을 **통째로** 동화Lab에 올린다.
+
+| 올리는 것 | 내용 |
+|---|---|
+| `dds-guide.html` | 누구나 처음 보는 적용 가이드. 원본은 `guides/index.html` |
+| `dds-for-claude.md` | AI에 넣는 파일 1개 (문서 9개를 합침) |
+| `docs/` | 전체 문서 — 아래 구성 그대로 |
+
+> **동화Lab은 영문 소문자 이름만 받는다** (숫자 · `-` · `.` · `_` 가능). 그래서 올릴 때 `AGENTS.md`가 `agents.md`처럼 바뀐다. zip · `.py` · 확장자 없는 파일은 올릴 수 없어 `VERSION` · `scripts/`는 보관 저장소에만 있다.
+
+원본 구성:
 
 ```
 START.md            ← 지금 이 문서 (사용법)
@@ -142,4 +148,4 @@ scripts/            ← 재개용 — 토큰 빌드 · 하드코딩 검사 (Pyth
 ```
 
 - **동화Lab 묶음의 HTML 파일은 혼자 열린다.** 업로드할 때 토큰 CSS를 파일 안에 넣었다. 저장소 원본 HTML은 `dist/tokens.css`를 불러오므로 폴더 구조가 그대로일 때만 제대로 보인다. 글꼴(Pretendard)은 인터넷에서 받는다 — 막혀 있으면 시스템 글꼴로 보인다
-- **md 문서끼리의 링크**는 폴더 구조가 그대로일 때 동작한다. `[미확인: 동화Lab이 폴더 · 상대 링크를 지원하는지]` — 안 열리면 파일 이름으로 찾는다
+- **문서를 손으로 고쳤으면** `docs/`의 원문과 `dds-for-claude.md` 안의 같은 내용을 함께 고친다

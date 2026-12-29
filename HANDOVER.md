@@ -76,8 +76,8 @@ v2.6.0까지 DDS를 가져간 프로젝트는 GitHub 주소에 기대고 있다.
 
 | 문의 | 답 |
 |---|---|
-| "우리 시스템에 DDS 어떻게 써요?" | 동화Lab에서 `dist/tokens.css`를 받아 프로젝트에 넣고, 받은 버전(`2.6.0`)을 `DDS_VERSION` 파일에 적는다. 쓰는 법은 [MIGRATION.md §2.3~2.4](./MIGRATION.md) · [dist/README.md](./dist/README.md) |
-| "DDS 어떻게 써요?" (누구든) | 동화Lab의 **적용 가이드 페이지** (`guides/index.html`) — 맨 위에서 지금 하는 일(AI로 화면 만들기 · 화면 정의 · Figma · 코드)을 고르면 된다 |
+| "우리 시스템에 DDS 어떻게 써요?" | 동화Lab 적용 가이드의 "코드에 넣기"에서 `tokens.css`를 받아 프로젝트에 넣고, 받은 버전(`2.6.0`)을 `DDS_VERSION` 파일에 적는다. 쓰는 법은 [MIGRATION.md §2.3~2.4](./MIGRATION.md) · [dist/README.md](./dist/README.md) |
+| "DDS 어떻게 써요?" (누구든) | 동화Lab의 **적용 가이드 페이지** (`dds-guide.html`) — 맨 위에서 지금 하는 일(AI로 화면 만들기 · 화면 정의 · Figma · 코드)을 고르면 된다 |
 | "이 화면엔 어떤 컴포넌트를 써요?" | 가이드 페이지 1번 표 → 해당 컴포넌트 문서의 **§0 선택 기준** |
 | "필요한 컴포넌트 · 토큰 · 아이콘이 없어요" | 만들지 않는다. **가장 가까운 것을 쓰고 `[미확인: 무엇이 없는지]`로 표시**하라고 안내 ([AGENTS.md §2](./AGENTS.md)). 요청은 §5.3에 한 줄 |
 | "AI한테 DDS로 화면 만들게 하려면요?" | `AGENTS.md` · `design.md` · 관련 컴포넌트 문서를 AI에게 첨부하고 "먼저 읽어"라고 쓴다. 요청 문구는 [START.md §1](./START.md) · 가이드 페이지 3번 |
